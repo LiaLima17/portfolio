@@ -1,0 +1,110 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html {
+    background: #020208;
+    color-scheme: dark;
+    scroll-behavior: smooth;
+    scroll-padding-top: 6.5rem;
+  }
+
+  body {
+    min-height: 100vh;
+    overflow-x: hidden;
+    text-rendering: optimizeLegibility;
+  }
+
+  ::selection {
+    background: rgba(129, 140, 248, 0.4);
+    color: #fff;
+  }
+
+  :focus-visible {
+    outline: 2px solid #818cf8;
+    outline-offset: 3px;
+    border-radius: 6px;
+  }
+}
+
+@layer components {
+  /* Glassmorphism padrão de todos os containers, cards e menus. */
+  .glass {
+    @apply border border-white/10 bg-white/[0.03] shadow-2xl shadow-purple-950/20 backdrop-blur-md;
+  }
+
+  /* Rótulo pequeno de interface, estilo painel de sistema. */
+  .hud-label {
+    @apply text-[11px] font-medium uppercase tracking-[0.22em] text-slate-400;
+  }
+
+  /* Botão principal com brilho neon. */
+  .btn-neon {
+    position: relative;
+    isolation: isolate;
+    background: linear-gradient(120deg, #2563eb 0%, #7c3aed 55%, #c026d3 100%);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.16),
+      0 0 22px rgba(99, 102, 241, 0.55),
+      0 0 60px rgba(168, 85, 247, 0.3);
+    transition:
+      transform 0.2s ease,
+      box-shadow 0.3s ease,
+      filter 0.3s ease;
+  }
+
+  .btn-neon::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    z-index: -1;
+    border-radius: inherit;
+    background: inherit;
+    filter: blur(18px);
+    opacity: 0.5;
+    animation: neon-pulse 3.2s ease-in-out infinite;
+  }
+
+  .btn-neon:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.12);
+    box-shadow:
+      inset 0 0 0 1px rgba(255, 255, 255, 0.28),
+      0 0 30px rgba(99, 102, 241, 0.8),
+      0 0 90px rgba(168, 85, 247, 0.5);
+  }
+
+  .btn-neon:active {
+    transform: translateY(0);
+  }
+
+  /* Botão secundário em vidro. */
+  .btn-ghost {
+    @apply border border-white/10 bg-white/[0.03] text-slate-200 backdrop-blur-md transition duration-300 hover:border-white/25 hover:bg-white/[0.07] hover:text-white;
+  }
+}
+
+@keyframes neon-pulse {
+  0%,
+  100% {
+    opacity: 0.35;
+  }
+  50% {
+    opacity: 0.8;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

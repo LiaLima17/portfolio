@@ -1,0 +1,41 @@
+import type { Config } from "tailwindcss";
+
+const spaceGrotesk = ["var(--font-space-grotesk)", "system-ui", "sans-serif"];
+
+const config: Config = {
+  content: ["./src/**/*.{ts,tsx}"],
+  theme: {
+    extend: {
+      // Space Grotesk é a única família do site: sans e mono apontam para ela.
+      fontFamily: {
+        sans: spaceGrotesk,
+        mono: spaceGrotesk,
+      },
+      colors: {
+        void: "#020208",
+      },
+      keyframes: {
+        "modal-in": {
+          "0%": { opacity: "0", transform: "translateY(16px) scale(0.97)" },
+          "100%": { opacity: "1", transform: "translateY(0) scale(1)" },
+        },
+        "fade-in": {
+          "0%": { opacity: "0" },
+          "100%": { opacity: "1" },
+        },
+        "rise-in": {
+          "0%": { opacity: "0", transform: "translateY(18px)" },
+          "100%": { opacity: "1", transform: "translateY(0)" },
+        },
+      },
+      animation: {
+        "modal-in": "modal-in 0.28s cubic-bezier(0.16, 1, 0.3, 1) both",
+        "fade-in": "fade-in 0.25s ease-out both",
+        "rise-in": "rise-in 0.8s cubic-bezier(0.16, 1, 0.3, 1) both",
+      },
+    },
+  },
+  plugins: [],
+};
+
+export default config;
