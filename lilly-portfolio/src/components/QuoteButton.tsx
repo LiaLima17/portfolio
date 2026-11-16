@@ -6,6 +6,8 @@ import { useQuote } from "./QuoteProvider";
 type QuoteButtonProps = {
   label?: string;
   size?: "sm" | "lg";
+  /** "neon": botão principal com brilho. "ghost": versão discreta, em vidro. */
+  variant?: "neon" | "ghost";
   className?: string;
 };
 
@@ -14,7 +16,12 @@ const sizes = {
   lg: "gap-2.5 px-7 py-3.5 text-base",
 };
 
-export default function QuoteButton({ label = "Solicitar Orçamento", size = "lg", className = "" }: QuoteButtonProps) {
+export default function QuoteButton({
+  label = "Solicitar Orçamento",
+  size = "lg",
+  variant = "neon",
+  className = "",
+}: QuoteButtonProps) {
   const { openQuote } = useQuote();
 
   return (
@@ -22,7 +29,9 @@ export default function QuoteButton({ label = "Solicitar Orçamento", size = "lg
       type="button"
       onClick={openQuote}
       aria-haspopup="dialog"
-      className={`btn-neon inline-flex items-center justify-center rounded-full font-semibold text-white ${sizes[size]} ${className}`}
+      className={`inline-flex items-center justify-center rounded-full font-semibold ${
+        variant === "neon" ? "btn-neon text-white" : "btn-ghost"
+      } ${sizes[size]} ${className}`}
     >
       <Sparkles aria-hidden="true" className={size === "lg" ? "h-[18px] w-[18px]" : "h-4 w-4"} />
       {label}

@@ -1,6 +1,7 @@
 import { ArrowDown } from "lucide-react";
 import { site } from "@/lib/site";
 import QuoteButton from "./QuoteButton";
+import Telemetry from "./Telemetry";
 
 export default function Hero() {
   return (
@@ -12,7 +13,7 @@ export default function Hero() {
             style={{ animationDelay: "80ms" }}
           >
             <span aria-hidden="true" className="h-px w-10 bg-gradient-to-r from-sky-400 to-transparent" />
-            sistema online · portfólio 2026
+            portfólio 2026 · dev &amp; design
           </p>
 
           <h1
@@ -32,8 +33,15 @@ export default function Hero() {
           </p>
 
           <p
-            className="mt-4 max-w-xl animate-rise-in text-base leading-relaxed text-slate-400 sm:text-lg"
+            className="mt-5 max-w-xl animate-rise-in text-lg leading-relaxed text-slate-100 sm:text-xl"
             style={{ animationDelay: "320ms" }}
+          >
+            {site.pitch}
+          </p>
+
+          <p
+            className="mt-2 max-w-xl animate-rise-in text-base leading-relaxed text-slate-300"
+            style={{ animationDelay: "360ms" }}
           >
             {site.tagline}
           </p>
@@ -47,23 +55,7 @@ export default function Hero() {
           </div>
         </div>
 
-        {/* Linha de telemetria: coordenadas reais de Sagitário A*, o buraco negro no centro da Via Láctea. */}
-        <dl
-          className="mt-16 flex animate-rise-in flex-wrap gap-x-10 gap-y-4 border-t border-white/10 pt-6"
-          style={{ animationDelay: "520ms" }}
-        >
-          {[
-            ["Alvo", "Sgr A*"],
-            ["Ascensão reta", "17h 45m 40s"],
-            ["Declinação", "−29° 00′ 28″"],
-            ["Status", "Aberta a novos projetos"],
-          ].map(([term, value]) => (
-            <div key={term}>
-              <dt className="hud-label text-slate-500">{term}</dt>
-              <dd className="mt-1 text-sm font-medium tabular-nums text-slate-200">{value}</dd>
-            </div>
-          ))}
-        </dl>
+        <Telemetry />
       </div>
     </section>
   );

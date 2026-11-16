@@ -14,12 +14,12 @@ export default function Contact() {
         />
 
         <div className="relative">
-          <p className="hud-label text-sky-300/90">03 · contato</p>
+          <p className="hud-label text-sky-300/90">06 · contato</p>
           <h2 className="mx-auto mt-4 max-w-2xl text-4xl font-semibold tracking-[-0.03em] text-white sm:text-5xl">
             Tem uma ideia em órbita? Vamos colocá-la em rota.
           </h2>
-          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-400 sm:text-lg">
-            Sites, sistemas e interfaces sob medida. Conte o que você precisa e eu retorno com um orçamento.
+          <p className="mx-auto mt-4 max-w-xl text-base leading-relaxed text-slate-300 sm:text-lg">
+            Sites, sistemas, apps e artes sob medida. Conte o que você precisa e eu retorno com um orçamento.
           </p>
           <div className="mt-9">
             <QuoteButton />

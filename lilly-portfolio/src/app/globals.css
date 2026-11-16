@@ -85,6 +85,16 @@
   }
 }
 
+/* Modo observatório: some com o conteúdo e deixa só o céu (ver SpaceControls.tsx). */
+[data-observatory-hide] {
+  transition: opacity 0.6s ease;
+}
+
+html[data-observatory] [data-observatory-hide] {
+  opacity: 0;
+  pointer-events: none;
+}
+
 @keyframes neon-pulse {
   0%,
   100% {

@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import { HYPERSPACE_EVENT, THEME_EVENT, readTheme, type NebulaTheme } from "@/lib/space-events";
 
 /**
  * Fundo espacial em Canvas 2D:
@@ -9,6 +10,9 @@ import { useEffect, useRef } from "react";
  * - buraco negro com disco de acreção em órbita e lente gravitacional
  *   (as estrelas próximas são desviadas ao redor do horizonte);
  * - estrelas cadentes;
+ * - dobra espacial: as estrelas viram riscos quando a página rola rápido;
+ * - salto no hiperespaço (evento disparado pelo easter egg);
+ * - temas de nebulosa (azul, rosa, verde);
  * - tudo reage suavemente ao ponteiro e ao scroll.
  */
 
@@ -45,6 +49,28 @@ type Meteor = {
 const TAU = Math.PI * 2;
 const STAR_COLORS = ["255,255,255", "219,234,254", "165,180,252", "216,180,254", "125,211,252"];
 
+/** Nuvens de cada tema de nebulosa: posição (0–1), raio, cor "r,g,b" e opacidade. */
+const NEBULAS: Record<NebulaTheme, { x: number; y: number; r: number; color: string; alpha: number }[]> = {
+  azul: [
+    { x: 0.7, y: 0.4, r: 0.55, color: "37,99,235", alpha: 0.2 },
+    { x: 0.18, y: 0.78, r: 0.5, color: "147,51,234", alpha: 0.16 },
+    { x: 0.08, y: 0.1, r: 0.42, color: "79,70,229", alpha: 0.12 },
+    { x: 0.92, y: 0.92, r: 0.38, color: "34,211,238", alpha: 0.06 },
+  ],
+  rosa: [
+    { x: 0.7, y: 0.4, r: 0.55, color: "192,38,211", alpha: 0.17 },
+    { x: 0.18, y: 0.78, r: 0.5, color: "225,29,72", alpha: 0.13 },
+    { x: 0.08, y: 0.1, r: 0.42, color: "124,58,237", alpha: 0.13 },
+    { x: 0.92, y: 0.92, r: 0.38, color: "251,113,133", alpha: 0.07 },
+  ],
+  verde: [
+    { x: 0.7, y: 0.4, r: 0.55, color: "13,148,136", alpha: 0.19 },
+    { x: 0.18, y: 0.78, r: 0.5, color: "37,99,235", alpha: 0.14 },
+    { x: 0.08, y: 0.1, r: 0.42, color: "5,150,105", alpha: 0.12 },
+    { x: 0.92, y: 0.92, r: 0.38, color: "163,230,53", alpha: 0.05 },
+  ],
+};
+
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)];
@@ -76,6 +102,10 @@ export default function SpaceBackground() {
     let last = 0;
     let time = 0;
     let nextMeteor = 1.4;
+    let theme: NebulaTheme = readTheme();
+    let lastScrollY = scrollY;
+    let warp = 0; // dobra espacial: velocidade do scroll suavizada, com sinal
+    let burst = 0; // salto no hiperespaço: 1 no disparo, cai até 0
 
     /* ---------- construção da cena ---------- */
 
@@ -90,12 +120,7 @@ export default function SpaceBackground() {
       g.fillRect(0, 0, layer.width, layer.height);
 
       const reach = Math.max(layer.width, layer.height);
-      const clouds = [
-        { x: 0.7, y: 0.4, r: 0.55, color: "37,99,235", alpha: 0.2 },
-        { x: 0.18, y: 0.78, r: 0.5, color: "147,51,234", alpha: 0.16 },
-        { x: 0.08, y: 0.1, r: 0.42, color: "79,70,229", alpha: 0.12 },
-        { x: 0.92, y: 0.92, r: 0.38, color: "34,211,238", alpha: 0.06 },
-      ];
+      const clouds = NEBULAS[theme];
       g.globalCompositeOperation = "lighter";
       for (const cloud of clouds) {
         const cx = cloud.x * layer.width;
@@ -150,18 +175,27 @@ export default function SpaceBackground() {
     };
 
     const buildDust = () => {
-      const count = width < 768 ? 320 : 620;
+      const count = width < 768 ? 420 : 1100;
       dust = Array.from({ length: count }, () => {
         const orbit = 1.45 + Math.random() ** 1.7 * 3.9;
         const heat = 1 - (orbit - 1.45) / 3.9; // 1 = borda interna, quente
+        // Borda interna quente (âmbar), esfriando para azul e violeta nas órbitas de fora.
         const color =
-          heat > 0.72 ? "224,242,254" : heat > 0.45 ? "125,211,252" : heat > 0.22 ? "129,140,248" : "192,132,252";
+          heat > 0.9
+            ? "253,186,116"
+            : heat > 0.76
+              ? "255,237,213"
+              : heat > 0.5
+                ? "125,211,252"
+                : heat > 0.24
+                  ? "129,140,248"
+                  : "192,132,252";
         return {
           orbit: orbit + gauss() * 0.08,
           angle: rand(0, TAU),
           speed: 0.34 * (1.45 / orbit) ** 1.5 * rand(0.85, 1.15),
-          size: rand(0.6, 1.9),
-          alpha: rand(0.25, 0.9) * (0.45 + heat * 0.55),
+          size: rand(0.6, 1.9) + heat * 0.6,
+          alpha: rand(0.3, 1) * (0.4 + heat * 0.6),
           color,
         };
       });
@@ -180,7 +214,8 @@ export default function SpaceBackground() {
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      horizon = clamp(Math.min(width, height) * 0.075, 30, 82);
+      // O buraco negro é o protagonista do hero: grande no desktop, contido no celular.
+      horizon = width < 768 ? clamp(width * 0.095, 34, 60) : clamp(Math.min(width, height) * 0.12, 70, 140);
       nebula = buildNebula();
       buildStars();
       buildDust();
@@ -208,8 +243,16 @@ export default function SpaceBackground() {
       pointer.x += (pointer.targetX - pointer.x) * 0.045;
       pointer.y += (pointer.targetY - pointer.y) * 0.045;
 
+      // Dobra espacial: quanto mais rápido o scroll, mais as estrelas se esticam.
+      const velocity = dt > 0 ? (scrollY - lastScrollY) / dt : 0;
+      lastScrollY = scrollY;
+      warp += (clamp(velocity / 2600, -1, 1) - warp) * 0.16;
+      if (Math.abs(warp) < 0.01) warp = 0;
+      burst = Math.max(0, burst - dt / 1.7);
+      const surge = burst * burst;
+
       const compact = width < 768;
-      const holeX = width * (compact ? 0.8 : 0.69) + pointer.x * 28;
+      const holeX = width * (compact ? 0.8 : 0.75) + pointer.x * 28;
       const holeY = height * (compact ? 0.2 : 0.42) + pointer.y * 20 - scrollY * 0.18;
       const tilt = -0.36 + pointer.x * 0.12;
       const squash = clamp(0.3 + pointer.y * 0.06, 0.18, 0.42);
@@ -251,7 +294,26 @@ export default function SpaceBackground() {
         }
 
         const twinkle = 0.62 + 0.38 * Math.sin(time * star.speed + star.phase);
-        ctx.fillStyle = `rgba(${star.color},${Math.min(1, star.alpha * twinkle * boost)})`;
+        const alpha = Math.min(1, star.alpha * twinkle * boost);
+
+        // Riscos: verticais na dobra do scroll, radiais (a partir do centro) no hiperespaço.
+        const streakY = warp * (0.3 + star.depth) * 150;
+        const fromCenterX = x - width / 2;
+        const fromCenterY = y - height / 2;
+        const radial = surge * star.depth * 0.55;
+        const tailX = fromCenterX * radial;
+        const tailY = fromCenterY * radial + streakY;
+        if (Math.abs(tailX) + Math.abs(tailY) > 2) {
+          ctx.strokeStyle = `rgba(${star.color},${alpha * 0.85})`;
+          ctx.lineWidth = Math.max(0.6, star.size * 0.7);
+          ctx.beginPath();
+          ctx.moveTo(x, y);
+          ctx.lineTo(x + tailX, y + tailY);
+          ctx.stroke();
+          continue;
+        }
+
+        ctx.fillStyle = `rgba(${star.color},${alpha})`;
         if (star.size < 1.3) {
           ctx.fillRect(x, y, star.size, star.size);
         } else {
@@ -263,8 +325,8 @@ export default function SpaceBackground() {
 
       // 3. Halo do buraco negro
       const halo = ctx.createRadialGradient(holeX, holeY, horizon * 0.9, holeX, holeY, horizon * 5.2);
-      halo.addColorStop(0, "rgba(99,102,241,0.26)");
-      halo.addColorStop(0.35, "rgba(124,58,237,0.1)");
+      halo.addColorStop(0, "rgba(99,102,241,0.34)");
+      halo.addColorStop(0.35, "rgba(124,58,237,0.13)");
       halo.addColorStop(1, "rgba(124,58,237,0)");
       ctx.fillStyle = halo;
       ctx.fillRect(holeX - horizon * 5.2, holeY - horizon * 5.2, horizon * 10.4, horizon * 10.4);
@@ -279,10 +341,12 @@ export default function SpaceBackground() {
         ctx.rect(-horizon * 6, front ? 0 : -horizon * 6, horizon * 12, horizon * 6);
         ctx.clip();
         const glow = ctx.createRadialGradient(0, 0, horizon * 1.15, 0, 0, horizon * 4.6);
-        glow.addColorStop(0, "rgba(224,242,254,0)");
-        glow.addColorStop(0.08, "rgba(186,230,253,0.34)");
-        glow.addColorStop(0.3, "rgba(96,165,250,0.2)");
-        glow.addColorStop(0.62, "rgba(139,92,246,0.1)");
+        glow.addColorStop(0, "rgba(255,237,213,0)");
+        glow.addColorStop(0.035, "rgba(255,241,224,0.9)");
+        glow.addColorStop(0.1, "rgba(253,186,116,0.42)");
+        glow.addColorStop(0.2, "rgba(125,211,252,0.26)");
+        glow.addColorStop(0.42, "rgba(96,165,250,0.15)");
+        glow.addColorStop(0.72, "rgba(139,92,246,0.07)");
         glow.addColorStop(1, "rgba(139,92,246,0)");
         ctx.fillStyle = glow;
         ctx.beginPath();
@@ -323,24 +387,47 @@ export default function SpaceBackground() {
       ctx.fill();
 
       ctx.globalCompositeOperation = "lighter";
+
+      // Anel de fótons: brilho difuso colado ao horizonte, sem contorno duro.
+      const ring = ctx.createRadialGradient(holeX, holeY, horizon * 0.96, holeX, holeY, horizon * 1.55);
+      ring.addColorStop(0, "rgba(255,237,213,0)");
+      ring.addColorStop(0.08, "rgba(255,237,213,0.5)");
+      ring.addColorStop(0.2, "rgba(186,230,253,0.22)");
+      ring.addColorStop(0.5, "rgba(129,140,248,0.08)");
+      ring.addColorStop(1, "rgba(129,140,248,0)");
+      ctx.fillStyle = ring;
+      ctx.beginPath();
+      ctx.arc(holeX, holeY, horizon * 1.55, 0, TAU);
+      ctx.fill();
+
+      // Linha fina do anel, mais intensa no lado do disco que gira na nossa direção (Doppler).
       ctx.save();
-      ctx.shadowColor = "rgba(129,140,248,0.9)";
-      ctx.shadowBlur = 18;
-      ctx.strokeStyle = "rgba(219,234,254,0.85)";
-      ctx.lineWidth = 1.4;
+      const beam = ctx.createLinearGradient(
+        holeX - cosTilt * horizon,
+        holeY - sinTilt * horizon,
+        holeX + cosTilt * horizon,
+        holeY + sinTilt * horizon,
+      );
+      beam.addColorStop(0, "rgba(255,255,255,0.06)");
+      beam.addColorStop(0.5, "rgba(255,244,230,0.3)");
+      beam.addColorStop(1, "rgba(255,255,255,0.85)");
+      ctx.shadowColor = "rgba(253,186,116,0.9)";
+      ctx.shadowBlur = horizon * 0.22;
+      ctx.strokeStyle = beam;
+      ctx.lineWidth = Math.max(1, horizon * 0.011);
       ctx.beginPath();
-      ctx.arc(holeX, holeY, horizon * 1.03, 0, TAU);
-      ctx.stroke();
-      ctx.shadowBlur = 0;
-      ctx.strokeStyle = "rgba(165,180,252,0.2)";
-      ctx.lineWidth = 1;
-      ctx.beginPath();
-      ctx.arc(holeX, holeY, horizon * 1.24, 0, TAU);
+      ctx.arc(holeX, holeY, horizon * 1.02, 0, TAU);
       ctx.stroke();
       ctx.restore();
 
       discGlow(true);
       drawDust(true);
+
+      // Clarão do salto no hiperespaço
+      if (burst > 0.72) {
+        ctx.fillStyle = `rgba(199,210,254,${(burst - 0.72) * 0.55})`;
+        ctx.fillRect(0, 0, width, height);
+      }
 
       // 5. Estrelas cadentes
       if (!reducedMotion) {
@@ -407,6 +494,14 @@ export default function SpaceBackground() {
       scrollY = window.scrollY;
     };
     const onResize = () => resize();
+    const onTheme = (event: Event) => {
+      theme = (event as CustomEvent<NebulaTheme>).detail;
+      nebula = buildNebula();
+      if (reducedMotion) draw(0);
+    };
+    const onHyperspace = () => {
+      if (!reducedMotion) burst = 1;
+    };
     const onVisibility = () => (document.hidden ? stop() : start());
 
     resize(true);
@@ -415,6 +510,8 @@ export default function SpaceBackground() {
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
+    window.addEventListener(THEME_EVENT, onTheme);
+    window.addEventListener(HYPERSPACE_EVENT, onHyperspace);
     document.addEventListener("visibilitychange", onVisibility);
 
     return () => {
@@ -422,6 +519,8 @@ export default function SpaceBackground() {
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
+      window.removeEventListener(THEME_EVENT, onTheme);
+      window.removeEventListener(HYPERSPACE_EVENT, onHyperspace);
       document.removeEventListener("visibilitychange", onVisibility);
     };
   }, []);

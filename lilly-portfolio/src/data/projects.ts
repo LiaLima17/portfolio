@@ -1,4 +1,13 @@
-import { Clapperboard, MessagesSquare, Telescope, type LucideIcon } from "lucide-react";
+import { Brush, Clapperboard, MessagesSquare, Telescope, type LucideIcon } from "lucide-react";
+
+/** Situação da missão. Troque à vontade conforme o projeto avança. */
+export type ProjectStatus = "concluida" | "em-orbita" | "em-construcao";
+
+export const statusInfo: Record<ProjectStatus, { label: string; color: string }> = {
+  concluida: { label: "Missão concluída", color: "52,211,153" },
+  "em-orbita": { label: "Em órbita", color: "56,189,248" },
+  "em-construcao": { label: "Em construção", color: "251,191,36" },
+};
 
 export type Project = {
   id: string;
@@ -7,9 +16,15 @@ export type Project = {
   description: string;
   tags: string[];
   icon: LucideIcon;
+  status: ProjectStatus;
   /** Cor do brilho do card, em "r,g,b". */
   glow: string;
-  /** Deixe vazio enquanto o link não existir: o botão aparece como "em breve". */
+  /**
+   * Print ou capa do projeto. Coloque o arquivo em /public/projetos e escreva o caminho
+   * aqui (ex.: "/projetos/stellaris.png"). Sem imagem, o card aparece só com o ícone.
+   */
+  image?: string;
+  /** Deixe vazio enquanto o link não existir: o botão simplesmente não aparece. */
   github?: string;
   live?: string;
 };
@@ -18,12 +33,28 @@ export const projects: Project[] = [
   {
     id: "stellaris",
     name: "Stellaris",
-    kind: "Web app de astronomia",
+    kind: "App mobile de astronomia",
     description:
-      "Um observatório no navegador. Dados cósmicos organizados em uma interface espacial que transforma números distantes em algo que dá vontade de explorar.",
-    tags: ["React", "TypeScript", "Tailwind CSS", "Dados astronômicos"],
+      "Um observatório de bolso. Galeria cósmica, notícias do espaço e curiosidades sobre astros em uma interface que dá vontade de explorar.",
+    tags: ["React Native", "Expo", "TypeScript", "NativeWind"],
     icon: Telescope,
+    status: "em-construcao",
     glow: "56,189,248",
+    image: "",
+    github: "",
+    live: "",
+  },
+  {
+    id: "tattooflow",
+    name: "TattooFlow",
+    kind: "Micro-SaaS para tatuadores",
+    description:
+      "Gestão e vitrine no mesmo lugar: painel do estúdio, funil de orçamentos em Kanban e mini-site de portfólio para converter clientes.",
+    tags: ["Next.js", "TypeScript", "Tailwind CSS", "SaaS"],
+    icon: Brush,
+    status: "em-construcao",
+    glow: "52,211,153",
+    image: "",
     github: "",
     live: "",
   },
@@ -35,7 +66,9 @@ export const projects: Project[] = [
       "Plataforma de streaming e locação com catálogo navegável e fluxo de aluguel direto ao ponto. Construída com Next.js e Tailwind CSS, do layout à última interação.",
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     icon: Clapperboard,
+    status: "concluida",
     glow: "129,140,248",
+    image: "",
     github: "",
     live: "",
   },
@@ -47,7 +80,9 @@ export const projects: Project[] = [
       "Conversas que chegam no instante em que são enviadas. Arquitetura WebSocket pensada para manter a troca de mensagens fluida, estável e leve.",
     tags: ["WebSocket", "Node.js", "React", "Tempo real"],
     icon: MessagesSquare,
+    status: "concluida",
     glow: "192,132,252",
+    image: "",
     github: "",
     live: "",
   },

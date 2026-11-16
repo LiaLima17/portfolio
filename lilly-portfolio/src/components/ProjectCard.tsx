@@ -2,32 +2,19 @@
 
 import { ArrowUpRight, Github } from "lucide-react";
 import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
-import type { Project } from "@/data/projects";
+import { statusInfo, type Project } from "@/data/projects";
 
 type ProjectLinkProps = {
-  href?: string;
+  href: string;
   label: string;
   primary?: boolean;
   children: ReactNode;
 };
 
-/** Botão de link. Sem URL cadastrada, aparece desativado com o aviso "em breve". */
+/** Botão de link do projeto. */
 function ProjectLink({ href, label, primary = false, children }: ProjectLinkProps) {
   const base =
     "inline-flex flex-1 items-center justify-center gap-2 rounded-full px-4 py-2.5 text-sm font-medium transition duration-300";
-
-  if (!href) {
-    return (
-      <span
-        aria-disabled="true"
-        title="Link em breve"
-        className={`${base} cursor-not-allowed border border-dashed border-white/10 text-slate-500`}
-      >
-        {children}
-        <span className="text-[10px] uppercase tracking-[0.16em]">em breve</span>
-      </span>
-    );
-  }
 
   return (
     <a
@@ -49,6 +36,7 @@ function ProjectLink({ href, label, primary = false, children }: ProjectLinkProp
 export default function ProjectCard({ project, index }: { project: Project; index: number }) {
   const cardRef = useRef<HTMLElement>(null);
   const Icon = project.icon;
+  const status = statusInfo[project.status];
 
   // O brilho do card acompanha o ponteiro.
   const onPointerMove = (event: PointerEvent<HTMLElement>) => {
@@ -88,17 +76,46 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         >
           <Icon aria-hidden="true" className="h-6 w-6" strokeWidth={1.6} />
         </span>
-        <span className="text-sm font-medium tabular-nums tracking-[0.2em] text-slate-600">
-          {String(index + 1).padStart(2, "0")}
-        </span>
+        <div className="flex items-center gap-3">
+          <span
+            className="inline-flex items-center gap-2 rounded-full border px-3 py-1 text-[10px] font-medium uppercase tracking-[0.16em]"
+            style={{
+              color: `rgb(${status.color})`,
+              borderColor: `rgba(${status.color}, 0.3)`,
+              background: `rgba(${status.color}, 0.08)`,
+            }}
+          >
+            <span
+              aria-hidden="true"
+              className="h-1.5 w-1.5 rounded-full"
+              style={{ background: `rgb(${status.color})`, boxShadow: `0 0 8px rgba(${status.color}, 0.9)` }}
+            />
+            {status.label}
+          </span>
+          <span className="text-sm font-medium tabular-nums tracking-[0.2em] text-slate-500">
+            {String(index + 1).padStart(2, "0")}
+          </span>
+        </div>
       </div>
+
+      {project.image && (
+        <div className="relative mt-6 overflow-hidden rounded-2xl border border-white/10 bg-black/30">
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={project.image}
+            alt={`Tela do ${project.name}`}
+            loading="lazy"
+            className="aspect-video w-full object-cover object-top transition duration-700 group-hover:scale-[1.03]"
+          />
+        </div>
+      )}
 
       <div className="relative mt-7 flex-1">
         <p className="hud-label" style={{ color: `rgba(${project.glow}, 0.9)` }}>
           {project.kind}
         </p>
         <h3 className="mt-2 text-3xl font-semibold tracking-[-0.03em] text-white">{project.name}</h3>
-        <p className="mt-3 text-[15px] leading-relaxed text-slate-400">{project.description}</p>
+        <p className="mt-3 text-[15px] leading-relaxed text-slate-300">{project.description}</p>
 
         <ul className="mt-5 flex flex-wrap gap-2" aria-label="Tecnologias">
           {project.tags.map((tag) => (
@@ -112,16 +129,23 @@ export default function ProjectCard({ project, index }: { project: Project; inde
         </ul>
       </div>
 
-      <div className="relative mt-7 flex gap-3">
-        <ProjectLink href={project.github} label={`Código do ${project.name} no GitHub`}>
-          <Github aria-hidden="true" className="h-4 w-4" />
-          GitHub
-        </ProjectLink>
-        <ProjectLink href={project.live} label={`Abrir ${project.name} ao vivo`} primary>
-          Ao vivo
-          <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
-        </ProjectLink>
-      </div>
+      {/* Os botões só aparecem quando o link existe em src/data/projects.ts */}
+      {(project.github || project.live) && (
+        <div className="relative mt-7 flex gap-3">
+          {project.github && (
+            <ProjectLink href={project.github} label={`Código do ${project.name} no GitHub`}>
+              <Github aria-hidden="true" className="h-4 w-4" />
+              GitHub
+            </ProjectLink>
+          )}
+          {project.live && (
+            <ProjectLink href={project.live} label={`Abrir ${project.name} ao vivo`} primary>
+              Ao vivo
+              <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+            </ProjectLink>
+          )}
+        </div>
+      )}
     </article>
   );
 }

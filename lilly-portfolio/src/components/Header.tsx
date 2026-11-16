@@ -1,4 +1,5 @@
 import { navLinks, site } from "@/lib/site";
+import MobileMenu from "./MobileMenu";
 import QuoteButton from "./QuoteButton";
 
 export default function Header() {
@@ -28,12 +29,12 @@ export default function Header() {
           </span>
         </a>
 
-        <ul className="hidden items-center gap-1 md:flex">
+        <ul className="hidden items-center gap-0.5 lg:flex xl:gap-1">
           {navLinks.map((link) => (
             <li key={link.href}>
               <a
                 href={link.href}
-                className="rounded-full px-3.5 py-2 text-sm text-slate-400 transition duration-200 hover:bg-white/[0.06] hover:text-white"
+                className="rounded-full px-2.5 py-2 text-sm text-slate-300 transition duration-200 hover:bg-white/[0.06] hover:text-white xl:px-3.5"
               >
                 {link.label}
               </a>
@@ -41,7 +42,10 @@ export default function Header() {
           ))}
         </ul>
 
-        <QuoteButton label="Orçamento" size="sm" />
+        <div className="flex items-center gap-2">
+          <QuoteButton label="Orçamento" size="sm" variant="ghost" />
+          <MobileMenu />
+        </div>
       </nav>
     </header>
   );
