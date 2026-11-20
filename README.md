@@ -1,89 +1,112 @@
-<div align="center">
+![lilly.dev — Full-Stack Developer & UI/UX Designer](./lilly-portfolio/docs/banner.svg)
 
-# ✦ lilly.dev
+<p align="center">
+  <a href="https://lillyggz.vercel.app/"><img src="https://img.shields.io/badge/🌌_ver_ao_vivo-lillyggz.vercel.app-7c3aed?style=for-the-badge&labelColor=020208" alt="Ver ao vivo"></a>
+  <a href="https://www.instagram.com/Lilly_ggz/"><img src="https://img.shields.io/badge/instagram-@Lilly__ggz-c026d3?style=for-the-badge&logo=instagram&logoColor=white&labelColor=020208" alt="Instagram"></a>
+</p>
 
-**Portfólio pessoal · Full-Stack Developer & UI/UX Designer**
+![](./lilly-portfolio/docs/divider.svg)
 
-Uma interface inspirada em sistemas espaciais: fundo cósmico interativo, buraco negro com lente gravitacional e glassmorphism.
+## 🔭 Sobre o projeto
 
-[**🌌 Ver ao vivo**](https://lillyggz.vercel.app/) · [Instagram](https://www.instagram.com/Lilly_ggz/)
+Este é o meu portfólio pessoal, o meu **centro de comando**: onde reúno projetos, serviços e um pouco de quem eu sou.
 
-![Prévia do portfólio](./docs/preview.png)
+A ideia foi unir as duas coisas que mais me movem hoje, **código e astronomia**, numa interface que parece o painel de uma nave em missão pelo espaço profundo.
 
-</div>
+![](./lilly-portfolio/docs/divider.svg)
 
----
+## 🌌 Destaques da missão
 
-## ✦ Sobre o projeto
+| | Recurso | Descrição |
+|:-:|---|---|
+| 🕳️ | **Buraco negro interativo** | Canvas HTML5 com lente gravitacional que distorce as estrelas e reage ao mouse |
+| ☄️ | **Estrelas cadentes** | Meteoros atravessando o céu em intervalos aleatórios |
+| ✨ | **Poeira galáctica** | Faixa da galáxia com paralaxe em camadas |
+| 🪟 | **Glassmorphism** | Cards, menus e modais em vidro fosco |
+| 🛰️ | **Modal de orçamento** | Pedido de contato direto pelo site |
+| 📱 | **Responsivo e acessível** | Navegação por teclado e suporte a `prefers-reduced-motion` |
 
-Este é o meu portfólio pessoal, onde reúno meus projetos e serviços de desenvolvimento e design.
-A ideia foi unir as duas coisas que mais me movem hoje, **código e astronomia**, numa interface que parece o painel de uma nave.
+![](./lilly-portfolio/docs/divider.svg)
 
-## ✦ Destaques
+## 🚀 Tecnologias
 
-- **Fundo espacial interativo** em HTML5 Canvas: estrelas com paralaxe, estrelas cadentes, poeira galáctica e um buraco negro que distorce a luz e reage ao mouse
-- **Glassmorphism** em todos os cards, menus e modais
-- **Modal de orçamento** com envio direto para contato
-- **Páginas de case** com vídeo de demonstração e galeria de telas (ex.: Stellaris)
-- **Responsivo** e com suporte a `prefers-reduced-motion`
-- **Acessível**: navegação por teclado, foco visível e textos alternativos
+<p>
+  <img src="https://img.shields.io/badge/Next.js-020208?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
+  <img src="https://img.shields.io/badge/TypeScript-1e3a8a?style=for-the-badge&logo=typescript&logoColor=38bdf8" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0b1329?style=for-the-badge&logo=tailwindcss&logoColor=38bdf8" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/React-1c1026?style=for-the-badge&logo=react&logoColor=7dd3fc" alt="React">
+  <img src="https://img.shields.io/badge/Vercel-4c1d95?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel">
+</p>
 
-## ✦ Tecnologias
+**Ícones:** lucide-react · **Fonte:** Space Grotesk · **Animações:** HTML5 Canvas
 
-| Categoria | Ferramentas |
-| --- | --- |
-| Framework | Next.js (App Router) |
-| Linguagem | TypeScript |
-| Estilo | Tailwind CSS |
-| Ícones | lucide-react |
-| Fonte | Space Grotesk (Google Fonts) |
-| Deploy | Vercel |
+![](./lilly-portfolio/docs/divider.svg)
 
-## ✦ Projetos em destaque
+## 🎨 Paleta cósmica
 
-| Projeto | Descrição |
-| --- | --- |
-| **Stellaris** | App mobile de astronomia com foto do dia da NASA, galeria cósmica e notícias espaciais |
-| **CineHub** | Plataforma de streaming e locação de filmes |
-| **CapyChat** | Chat em tempo real com WebSocket |
+| Cor | Nome | Uso |
+|---|---|---|
+| `#020208` | Vácuo | Fundo do espaço |
+| `#2563eb` | Azul nebulosa | Gradientes e brilhos |
+| `#38bdf8` | Ciano estelar | Destaques e links |
+| `#7c3aed` | Roxo galáctico | Botões e neon |
+| `#a78bfa` | Lavanda cósmica | Acentos |
+| `#e0f2fe` | Luz de estrela | Anel de fótons e títulos |
 
-## ✦ Como rodar localmente
+![](./lilly-portfolio/docs/divider.svg)
+
+## 🪐 Projetos em órbita
+
+| Projeto | Tipo | Descrição |
+|---|---|---|
+| **⭐ Stellaris** | App mobile | Astronomia na palma da mão: foto do dia da NASA, galeria cósmica e notícias espaciais |
+| **🎬 CineHub** | Web app | Plataforma de streaming e locação de filmes |
+| **🦫 CapyChat** | Web app | Chat em tempo real com WebSocket |
+
+![](./lilly-portfolio/docs/divider.svg)
+
+## 🛸 Como rodar localmente
 
 ```bash
-# clonar o repositório
-git clone https://github.com/lia.lima/site-portifolio.git
+# 1. clonar o repositório
+git clone https://gitlab.com/lia.lima/site-portifolio.git
 
-# entrar na pasta
-cd site-portifolio
+# 2. entrar na pasta do projeto
+cd site-portifolio/lilly-portfolio
 
-# instalar as dependências
+# 3. instalar as dependências
 npm install
 
-# iniciar o servidor de desenvolvimento
+# 4. iniciar a decolagem
 npm run dev
 ```
 
-Depois, abra [http://localhost:3000](http://localhost:3000).
+Depois, abra **http://localhost:3000** 🚀
 
-## ✦ Estrutura
+![](./lilly-portfolio/docs/divider.svg)
+
+## 🗺️ Mapa do sistema
 
 ```
-src/
-├─ app/            # páginas e layout (App Router)
-├─ components/     # componentes da interface
-├─ data/           # conteúdo dos projetos
-└─ lib/            # configurações do site
+site-portifolio/
+└─ lilly-portfolio/
+   ├─ docs/          🖼️ imagens do README
+   ├─ public/        🌠 arquivos públicos (imagens, vídeos)
+   └─ src/
+      ├─ app/        🌍 páginas e layout (App Router)
+      ├─ components/ 🧩 componentes da interface
+      ├─ data/       📡 conteúdo dos projetos
+      └─ lib/        ⚙️ configurações do site
 ```
 
-## ✦ Contato
+![](./lilly-portfolio/docs/divider.svg)
 
-Quer um site, sistema ou interface sob medida?
+## 📬 Contato
 
-- **Instagram:** [@Lilly_ggz](https://www.instagram.com/Lilly_ggz/)
-- **LinkedIn:** em breve
+Tem uma ideia em órbita? Vamos colocá-la em rota.
 
----
+**Instagram:** [@Lilly_ggz](https://www.instagram.com/Lilly_ggz/)
 
-<div align="center">
-Feito com código, café e poeira estelar ✦ por <strong>Lilly</strong>
-</div>
+<p align="center">
+  <sub>✦ Feito com código, café e poeira estelar por <strong>Lilly</strong> ✦</sub>
+</p>
