@@ -13,8 +13,8 @@ export const site = {
     "Portfólio de Lilly — Full-Stack Developer & UI/UX Designer. Desenvolvimento web e mobile, arquitetura de sistemas, design de interfaces e artes para e-sports.",
 
   instagram: {
-    handle: "@Lilly_ggz",
-    url: "https://www.instagram.com/Lilly_ggz/",
+    handle: "@Lillyz_dev",
+    url: "https://www.instagram.com/Lillyz_dev/",
   },
 
   /**

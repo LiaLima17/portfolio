@@ -2,7 +2,7 @@
 
 <p align="center">
   <a href="https://lillyggz.vercel.app/"><img src="https://img.shields.io/badge/🌌_ver_ao_vivo-lillyggz.vercel.app-7c3aed?style=for-the-badge&labelColor=020208" alt="Ver ao vivo"></a>
-  <a href="https://www.instagram.com/Lilly_ggz/"><img src="https://img.shields.io/badge/instagram-@Lilly__ggz-c026d3?style=for-the-badge&logo=instagram&logoColor=white&labelColor=020208" alt="Instagram"></a>
+  <a href="https://www.instagram.com/Lillyz_dev/"><img src="https://img.shields.io/badge/instagram-@Lilly__ggz-c026d3?style=for-the-badge&logo=instagram&logoColor=white&labelColor=020208" alt="Instagram"></a>
 </p>
 
 ![](./lilly-portfolio/docs/divider.svg)
@@ -105,7 +105,7 @@ site-portifolio/
 
 Tem uma ideia em órbita? Vamos colocá-la em rota.
 
-**Instagram:** [@Lilly_ggz](https://www.instagram.com/Lilly_ggz/)
+**Instagram:** [@Lillyz_dev](https://www.instagram.com/Lillyz_dev/)
 
 <p align="center">
   <sub>✦ Feito com código, café e poeira estelar por <strong>Lilly</strong> ✦</sub>
