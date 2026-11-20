@@ -1,123 +1,109 @@
-# Lilly — Portfólio
+![lilly.dev — Full-Stack Developer & UI/UX Designer](./docs/banner.svg)
 
-Portfólio pessoal em Next.js (App Router) + Tailwind CSS, com fundo espacial interativo em Canvas.
+<p align="center">
+  <a href="https://lillyggz.vercel.app/"><img src="https://img.shields.io/badge/🌌_ver_ao_vivo-lillyggz.vercel.app-7c3aed?style=for-the-badge&labelColor=020208" alt="Ver ao vivo"></a>
+  <a href="https://www.instagram.com/Lilly_ggz/"><img src="https://img.shields.io/badge/instagram-@Lilly__ggz-c026d3?style=for-the-badge&logo=instagram&logoColor=white&labelColor=020208" alt="Instagram"></a>
+  <img src="https://img.shields.io/badge/linkedin-em_breve-38bdf8?style=for-the-badge&logo=linkedin&logoColor=white&labelColor=020208" alt="LinkedIn em breve">
+</p>
 
-## Rodar localmente
+![](./docs/divider.svg)
+
+## 🔭 Sobre o projeto
+
+Este é o meu portfólio pessoal, o meu **centro de comando**: onde reúno projetos, serviços e um pouco de quem eu sou.
+
+A ideia foi unir as duas coisas que mais me movem hoje, **código e astronomia**, numa interface que parece o painel de uma nave em missão pelo espaço profundo.
+
+![](./docs/divider.svg)
+
+## 🌌 Destaques da missão
+
+| | Recurso | Descrição |
+|:-:|---|---|
+| 🕳️ | **Buraco negro interativo** | Canvas HTML5 com lente gravitacional que distorce as estrelas e reage ao mouse |
+| ☄️ | **Estrelas cadentes** | Meteoros atravessando o céu em intervalos aleatórios |
+| ✨ | **Poeira galáctica** | Faixa da galáxia com paralaxe em camadas |
+| 🪟 | **Glassmorphism** | Cards, menus e modais em vidro fosco |
+| 🛰️ | **Modal de orçamento** | Pedido de contato direto pelo site |
+| 📱 | **Responsivo e acessível** | Navegação por teclado e suporte a `prefers-reduced-motion` |
+
+![](./docs/divider.svg)
+
+## 🚀 Tecnologias
+
+<p>
+  <img src="https://img.shields.io/badge/Next.js-020208?style=for-the-badge&logo=nextdotjs&logoColor=white" alt="Next.js">
+  <img src="https://img.shields.io/badge/TypeScript-1e3a8a?style=for-the-badge&logo=typescript&logoColor=38bdf8" alt="TypeScript">
+  <img src="https://img.shields.io/badge/Tailwind_CSS-0b1329?style=for-the-badge&logo=tailwindcss&logoColor=38bdf8" alt="Tailwind CSS">
+  <img src="https://img.shields.io/badge/React-1c1026?style=for-the-badge&logo=react&logoColor=7dd3fc" alt="React">
+  <img src="https://img.shields.io/badge/Vercel-4c1d95?style=for-the-badge&logo=vercel&logoColor=white" alt="Vercel">
+</p>
+
+**Ícones:** lucide-react · **Fonte:** Space Grotesk · **Animações:** HTML5 Canvas
+
+![](./docs/divider.svg)
+
+## 🎨 Paleta cósmica
+
+| Cor | Nome | Uso |
+|---|---|---|
+| `#020208` | Vácuo | Fundo do espaço |
+| `#2563eb` | Azul nebulosa | Gradientes e brilhos |
+| `#38bdf8` | Ciano estelar | Destaques e links |
+| `#7c3aed` | Roxo galáctico | Botões e neon |
+| `#a78bfa` | Lavanda cósmica | Acentos |
+| `#e0f2fe` | Luz de estrela | Anel de fótons e títulos |
+
+![](./docs/divider.svg)
+
+## 🪐 Projetos em órbita
+
+| Projeto | Tipo | Descrição |
+|---|---|---|
+| **⭐ Stellaris** | App mobile | Astronomia na palma da mão: foto do dia da NASA, galeria cósmica e notícias espaciais |
+| **🎬 CineHub** | Web app | Plataforma de streaming e locação de filmes |
+| **🦫 CapyChat** | Web app | Chat em tempo real com WebSocket |
+
+![](./docs/divider.svg)
+
+## 🛸 Como rodar localmente
 
 ```bash
+# 1. clonar o repositório
+git clone https://gitlab.com/SEU-USUARIO/NOME-DO-REPO.git
+
+# 2. entrar na pasta
+cd NOME-DO-REPO
+
+# 3. instalar as dependências
 npm install
+
+# 4. iniciar a decolagem
 npm run dev
 ```
 
-Abra http://localhost:3000. Requer Node.js 18.18 ou superior.
+Depois, abra **http://localhost:3000** 🚀
 
-## Deploy na Vercel
+![](./docs/divider.svg)
 
-1. Suba a pasta para um repositório no GitHub.
-2. Em vercel.com, clique em **Add New → Project** e importe o repositório.
-3. A Vercel detecta o Next.js sozinha. Clique em **Deploy**.
-
-## O que editar
-
-| O quê | Onde |
-| --- | --- |
-| Nome, frases do hero, redes, destino do formulário, seções do menu | `src/lib/site.ts` |
-| Projetos, status, prints, tags e links (GitHub / ao vivo) | `src/data/projects.ts` |
-| Skills (constelações) | `src/data/skills.ts` |
-| E-sports: serviços e galeria de artes | `src/data/esports.ts` |
-| O que a Stella sabe e como ela fala | `src/lib/stella-knowledge.ts` |
-| Texto do "Sobre mim" | `src/components/About.tsx` |
-| Cores globais, vidro (`.glass`) e botão neon | `src/app/globals.css` |
-| Fundo espacial (estrelas, buraco negro, meteoros) | `src/components/SpaceBackground.tsx` |
-
-### Links dos projetos
-
-Em `src/data/projects.ts`, cada projeto tem:
-
-- `status`: `"concluida"`, `"em-orbita"` ou `"em-construcao"` (vira o selo colorido do card).
-- `image`: print ou capa. Coloque o arquivo em `public/projetos/` e escreva o caminho, por exemplo `"/projetos/stellaris.png"`.
-- `github` e `live`: enquanto estiverem vazios, os botões simplesmente não aparecem.
-
-### Galeria de e-sports
-
-Coloque as artes em `public/esports/` e cadastre cada uma em `src/data/esports.ts`. Com a lista vazia, a galeria fica escondida e a seção mostra só o texto e os serviços.
-
-### Redes no rodapé
-
-Em `src/lib/site.ts`, preencha `socials.github` e `socials.linkedin`. Só aparecem as que estiverem preenchidas.
-
-## Camada de jogo e controles do céu
-
-- **Barra de XP** no topo, que enche conforme a página é rolada, e avisos de "setor descoberto" (`MissionHud.tsx`).
-- **Minimapa** lateral em telas bem largas, mostrando a seção atual.
-- **Easter egg:** digite ↑ ↑ ↓ ↓ ← → ← → B A para ativar o salto no hiperespaço.
-- **Modo observatório** (botão do olho, canto inferior esquerdo): esconde o conteúdo e deixa só o céu. Esc volta.
-- **Tema da nebulosa** (botão da paleta): alterna o fundo entre azul, rosa e verde. As cores ficam em `NEBULAS`, no `SpaceBackground.tsx`.
-- **Dobra espacial:** as estrelas viram riscos quando a página rola rápido.
-
-## Observatório (NASA e Lua)
-
-A seção "Observatório" mostra a foto astronômica do dia da NASA e a fase da Lua de hoje.
-
-- A foto vem da API pública da NASA e é renovada a cada 6 horas. Crie uma chave gratuita em https://api.nasa.gov e coloque em `NASA_API_KEY` (no `.env.local` e na Vercel). Sem ela o site usa a chave de demonstração, que tem limite baixo e pode falhar.
-- Se a NASA não responder, a foto não aparece e a seção mostra só a Lua.
-- Título e descrição da foto vêm em inglês, direto da NASA.
-- A fase da Lua é calculada no navegador e é aproximada.
-
-## Stella (assistente de IA)
-
-O orbe no canto da tela abre o chat da Stella. Ela responde sobre você, leva o visitante até as seções e monta um resumo de pedido de orçamento.
-
-1. Crie uma chave de API gratuita em https://console.groq.com.
-2. Copie `.env.example` para `.env.local` e preencha `STELLA_API_KEY`.
-3. Na Vercel, cadastre a mesma variável em **Settings → Environment Variables** e faça um novo deploy.
-
-Sem a chave, o chat abre mas responde que os sistemas não foram ligados.
-
-- A chave fica só no servidor (`src/app/api/stella/route.ts`), nunca no navegador.
-- O que ela sabe é montado a partir de `src/data/*` e `src/lib/site.ts`, então editar esses arquivos já atualiza a Stella.
-- Para trocar de modelo ou de provedor, use `STELLA_MODEL` e `STELLA_API_URL` (qualquer API compatível com o formato "chat completions" da OpenAI).
-- Há um limite de 15 mensagens por visitante a cada 10 minutos, para proteger a cota gratuita. É uma proteção simples, em memória.
-
-### Formulário de orçamento
-
-Em `src/lib/site.ts`, no bloco `contact`:
-
-- `whatsapp: "5511999999999"` → o envio abre o WhatsApp com a mensagem pronta.
-- `email: "voce@exemplo.com"` → o envio abre o aplicativo de e-mail.
-- Ambos vazios (padrão) → a mensagem é copiada e o visitante é levado à DM do Instagram.
-
-## Estrutura
+## 🗺️ Mapa do sistema
 
 ```
 src/
-├─ app/
-│  ├─ layout.tsx            # fonte Space Grotesk + metadados
-│  ├─ page.tsx              # composição das seções
-│  ├─ opengraph-image.tsx   # capa do link ao compartilhar
-│  ├─ api/stella/route.ts   # servidor da Stella
-│  └─ globals.css
-├─ components/
-│  ├─ SpaceBackground.tsx
-│  ├─ Header.tsx
-│  ├─ Hero.tsx
-│  ├─ About.tsx
-│  ├─ Skills.tsx
-│  ├─ Projects.tsx · ProjectCard.tsx
-│  ├─ Esports.tsx
-│  ├─ Cosmos.tsx · MoonToday.tsx
-│  ├─ Contact.tsx
-│  ├─ Stella.tsx
-│  ├─ MissionHud.tsx · SpaceControls.tsx
-│  ├─ MobileMenu.tsx · Telemetry.tsx
-│  ├─ QuoteProvider.tsx · QuoteModal.tsx · QuoteButton.tsx
-│  ├─ SectionHeading.tsx
-│  └─ Footer.tsx
-├─ data/projects.ts · skills.ts · esports.ts
-└─ lib/site.ts · stella-knowledge.ts · space-events.ts
+├─ app/            🌍 páginas e layout (App Router)
+├─ components/     🧩 componentes da interface
+├─ data/           📡 conteúdo dos projetos
+└─ lib/            ⚙️ configurações do site
 ```
 
-## Notas
+![](./docs/divider.svg)
 
-- `lucide-react` está fixado na versão 0.468.0 porque versões mais novas removeram os ícones de marcas (Instagram, LinkedIn, GitHub).
-- O fundo respeita `prefers-reduced-motion`: com a opção ativa no sistema, a cena fica estática.
+## 📬 Contato
+
+Tem uma ideia em órbita? Vamos colocá-la em rota.
+
+**Instagram:** [@Lilly_ggz](https://www.instagram.com/Lilly_ggz/) · **LinkedIn:** em breve
+
+<p align="center">
+  <sub>✦ Feito com código, café e poeira estelar por <strong>Lilly</strong> ✦</sub>
+</p>
