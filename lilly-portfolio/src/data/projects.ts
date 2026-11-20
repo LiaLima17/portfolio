@@ -27,6 +27,8 @@ export type Project = {
   /** Deixe vazio enquanto o link não existir: o botão simplesmente não aparece. */
   github?: string;
   live?: string;
+  /** Página interna com o case completo (vídeo, telas, história). */
+  caseStudy?: string; // ← NOVO
 };
 
 export const projects: Project[] = [
@@ -35,14 +37,15 @@ export const projects: Project[] = [
     name: "Stellaris",
     kind: "App mobile de astronomia",
     description:
-      "Um observatório de bolso. Galeria cósmica, notícias do espaço e curiosidades sobre astros em uma interface que dá vontade de explorar.",
+      "Um observatório de bolso. Foto do dia da NASA, céu 3D com sensores, constelações e notícias do espaço, com a Stella como guia.", // ← MUDOU
     tags: ["React Native", "Expo", "TypeScript", "NativeWind"],
     icon: Telescope,
-    status: "em-construcao",
+    status: "em-orbita", // ← MUDOU
     glow: "56,189,248",
     image: "",
     github: "",
     live: "",
+    caseStudy: "/projetos/stellaris", // ← NOVO
   },
   {
     id: "tattooflow",

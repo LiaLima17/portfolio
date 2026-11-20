@@ -1,6 +1,7 @@
 "use client";
 
-import { ArrowUpRight, Github } from "lucide-react";
+import { ArrowRight, ArrowUpRight, Github } from "lucide-react";
+import Link from "next/link";
 import { useRef, type CSSProperties, type PointerEvent, type ReactNode } from "react";
 import { statusInfo, type Project } from "@/data/projects";
 
@@ -128,6 +129,35 @@ export default function ProjectCard({ project, index }: { project: Project; inde
           ))}
         </ul>
       </div>
+
+      {/* Link para a página de case: só aparece se o projeto tiver caseStudy */}
+      {project.caseStudy && (
+        <Link
+          href={project.caseStudy}
+          aria-label={`Ver o case completo do ${project.name}`}
+          className="group/case relative z-10 mt-6 flex items-center justify-between gap-4 border-t border-white/10 pt-5"
+        >
+          <span className="text-[10px] font-medium uppercase tracking-[0.22em] text-slate-500 transition group-hover/case:text-slate-300">
+            vídeo · telas · história
+          </span>
+          <span
+            className="inline-flex items-center gap-2 text-sm font-medium transition group-hover/case:text-white"
+            style={{ color: `rgb(${project.glow})` }}
+          >
+            Ver case
+            <span
+              className="flex h-8 w-8 items-center justify-center rounded-full border transition duration-300 group-hover/case:translate-x-1"
+              style={{
+                borderColor: `rgba(${project.glow}, 0.35)`,
+                background: `rgba(${project.glow}, 0.1)`,
+                boxShadow: `0 0 20px rgba(${project.glow}, 0.25)`,
+              }}
+            >
+              <ArrowRight aria-hidden="true" className="h-4 w-4" />
+            </span>
+          </span>
+        </Link>
+      )}
 
       {/* Os botões só aparecem quando o link existe em src/data/projects.ts */}
       {(project.github || project.live) && (
