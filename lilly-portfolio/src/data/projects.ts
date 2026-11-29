@@ -17,6 +17,10 @@ export type Project = {
   tags: string[];
   icon: LucideIcon;
   status: ProjectStatus;
+    /** Verso da carta: o problema que o projeto resolve, em 1 frase. */
+  challenge?: string;
+  /** Verso da carta: 2 ou 3 coisas técnicas que você fez. */
+  highlights?: string[];
   /** Cor do brilho do card, em "r,g,b". */
   glow: string;
   /**
@@ -41,6 +45,12 @@ export const projects: Project[] = [
     tags: ["React Native", "Expo", "TypeScript", "NativeWind"],
     icon: Telescope,
     status: "em-orbita",
+        challenge: "Tornar a astronomia acessível no celular, sem precisar de telescópio nem conhecimento prévio.",
+    highlights: [
+      "Integração com a API da NASA para a foto astronômica do dia",
+      "Mapa do céu que responde aos sensores do aparelho",
+      "Navegação com Expo Router e estilização com NativeWind",
+    ],
     glow: "56,189,248",
     image: "",
     github: "",

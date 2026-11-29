@@ -1,6 +1,4 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
+@import "tailwindcss";
 
 @layer base {
   html {
@@ -116,5 +114,27 @@ html[data-observatory] [data-observatory-hide] {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
+  }
+}
+@layer utilities {
+  /* Distância da "câmera": quanto menor, mais exagerado o 3D. */
+  .perspective {
+    perspective: 1200px;
+  }
+
+  /* Os filhos continuam em 3D, em vez de serem achatados no plano. */
+  .preserve-3d {
+    transform-style: preserve-3d;
+  }
+
+  /* Quando a face fica de costas para a tela, ela some. */
+  .backface-hidden {
+    -webkit-backface-visibility: hidden;
+    backface-visibility: hidden;
+  }
+
+  /* Gira 180° no eixo vertical: usado no verso e na carta virada. */
+  .rotate-y-180 {
+    transform: rotateY(180deg);
   }
 }
