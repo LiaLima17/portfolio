@@ -8,8 +8,8 @@ const starSize = { 1: "h-1.5 w-1.5", 2: "h-2 w-2", 3: "h-2.5 w-2.5" } as const;
 export default function Skills() {
   return (
     <section id="skills" className="px-4 py-24 sm:py-32">
-      <div className="mx-auto max-w-6xl">
-        <SectionHeading index="02" label="skills" title="Mapa de constelações" />
+      <div className="mx-auto max-w-6xl">        <SectionHeading index="02" label="mapa de constelações" title="Tecnologias" />
+
 
         <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
           {constellations.map((constellation) => (

@@ -2,17 +2,17 @@ import { Layers, Orbit, PenTool, Rocket } from "lucide-react";
 import SectionHeading from "./SectionHeading";
 
 const focus = [
-  { icon: Rocket, title: "Web moderna", text: "Interfaces rápidas e bem construídas, de ponta a ponta." },
-  { icon: Layers, title: "Arquitetura de sistemas", text: "Estruturas claras que crescem sem perder a forma." },
-  { icon: PenTool, title: "Design UI/UX", text: "Cada tela pensada para quem vai usá-la." },
-  { icon: Orbit, title: "Astronomia & tecnologia", text: "O hiperfoco atual, e a origem deste universo visual." },
+  { icon: Rocket, title: "Front-end", text: "React, Next.js e React Native, com interfaces rápidas e acessíveis." },
+  { icon: Layers, title: "Back-end", text: "APIs com Node.js e NestJS, dados com PostgreSQL e Prisma." },
+  { icon: PenTool, title: "UI/UX", text: "Do mockup à tela final, sem perder a identidade da marca." },
+  { icon: Orbit, title: "Astronomia", text: "O hiperfoco fora do código, e a origem deste universo visual." },
 ];
 
 export default function About() {
   return (
     <section id="sobre" className="px-4 py-24 sm:py-32">
       <div className="mx-auto max-w-6xl">
-        <SectionHeading index="01" label="sobre mim" title="Entre o código e o cosmos" />
+        <SectionHeading index="01" label="entre o código e o cosmos" title="Sobre mim" />
 
         <div className="grid gap-6 lg:grid-cols-5">
           <article className="glass relative overflow-hidden rounded-3xl p-7 sm:p-10 lg:col-span-3">
@@ -22,22 +22,19 @@ export default function About() {
             />
             <div className="relative space-y-5 text-[17px] leading-relaxed text-slate-300">
               <p className="text-2xl font-medium leading-snug tracking-tight text-white">
-                Sou a Lilly: desenvolvedora full-stack e designer de interfaces.
+                Sou a Lia, desenvolvedora full-stack e designer de interfaces.
               </p>
               <p>
-                Sou apaixonada por desenvolvimento web moderno e por construir produtos de ponta a ponta, da arquitetura
-                que sustenta o sistema ao último pixel que a pessoa toca.
+                Desde 2025 desenvolvo sites, lojas virtuais e aplicativos como freelancer, cuidando do projeto
+                inteiro: do mockup ao deploy.
               </p>
               <p>
-                Trato código e design como a mesma disciplina. Uma arquitetura bem pensada deixa o produto leve; um
-                design bem resolvido deixa a tecnologia invisível.
+                Antes do código, atuei como designer em times de e-sport (G4X, HizeM e Omega), criando identidades
+                visuais, uniformes e conteúdo. Por isso trato código e design como a mesma disciplina.
               </p>
               <p>
-                Meu hiperfoco do momento é{" "}
-                <span className="bg-gradient-to-r from-sky-300 to-violet-300 bg-clip-text font-medium text-transparent">
-                  astronomia e tecnologia
-                </span>
-                . Olhar para o céu me lembra de projetar com escala, precisão e um pouco de assombro.
+                Concluo o Técnico em Desenvolvimento de Sistemas na Etec em dezembro de 2026 e sigo para a graduação
+                em Análise e Desenvolvimento de Sistemas em 2027.
               </p>
             </div>
           </article>

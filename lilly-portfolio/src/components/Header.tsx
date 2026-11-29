@@ -1,6 +1,6 @@
+import { Github } from "lucide-react";
 import { navLinks, site } from "@/lib/site";
 import MobileMenu from "./MobileMenu";
-import QuoteButton from "./QuoteButton";
 
 export default function Header() {
   const [name, tld] = site.badge.split(".");
@@ -11,21 +11,10 @@ export default function Header() {
         aria-label="Navegação principal"
         className="glass mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl px-4 py-2.5 sm:px-5"
       >
-        {/* Distintivo dev + status */}
         <a href="#top" className="group flex items-center gap-3" aria-label={`${site.badge} — voltar ao início`}>
           <span className="text-[15px] font-medium tracking-tight text-white">
             <span className="text-violet-400 transition-colors group-hover:text-violet-300">{"//"}</span> {name}
             <span className="text-sky-400">.{tld}</span>
-          </span>
-
-          <span className="flex items-center gap-2 rounded-full border border-emerald-400/20 bg-emerald-400/[0.06] px-2 py-1 sm:px-2.5">
-            <span className="relative flex h-1.5 w-1.5">
-              <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-70" />
-              <span className="relative inline-flex h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_8px_rgba(52,211,153,0.9)]" />
-            </span>
-            <span className="hidden text-[10px] font-medium uppercase tracking-[0.2em] text-emerald-300 sm:inline">
-              online
-            </span>
           </span>
         </a>
 
@@ -43,7 +32,17 @@ export default function Header() {
         </ul>
 
         <div className="flex items-center gap-2">
-          <QuoteButton label="Orçamento" size="sm" variant="ghost" />
+          {site.socials.github && (
+            <a
+              href={site.socials.github}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="btn-ghost inline-flex items-center gap-2 rounded-full px-4 py-2 text-sm font-medium"
+            >
+              <Github aria-hidden="true" className="h-4 w-4" />
+              <span className="hidden sm:inline">GitHub</span>
+            </a>
+          )}
           <MobileMenu />
         </div>
       </nav>

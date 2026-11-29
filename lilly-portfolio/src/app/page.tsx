@@ -5,7 +5,6 @@ import Esports from "@/components/Esports";
 import Footer from "@/components/Footer";
 import Header from "@/components/Header";
 import Hero from "@/components/Hero";
-import MissionHud from "@/components/MissionHud";
 import Projects from "@/components/Projects";
 import { QuoteProvider } from "@/components/QuoteProvider";
 import Skills from "@/components/Skills";
@@ -32,7 +31,6 @@ export default function Home() {
         <Footer />
       </div>
 
-      <MissionHud />
       <SpaceControls />
       <Stella />
     </QuoteProvider>
