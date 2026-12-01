@@ -1,24 +1,19 @@
 /**
- * Dados centrais do site. Edite aqui e tudo se atualiza.
+ * Dados centrais do site que não mudam com o idioma. Edite aqui e tudo se atualiza.
+ * Textos traduzidos ficam em src/i18n/dictionaries.ts.
  */
 export const site = {
   name: "Lia Lima",
   badge: "lilly.dev",
-  role: "Desenvolvedora Full-Stack · UI/UX",
-  /** Frase direta: o que você faz e com quê. */
-  pitch:
-    "Desenvolvo sites e aplicações web e mobile com React, Next.js, NestJS e PostgreSQL, do design ao deploy.",
-  tagline:
-    "Código limpo em órbita estável, interfaces desenhadas para atravessar o infinito digital.",
-  description:
-    "Portfólio de Lia Lima, desenvolvedora full-stack e designer de interfaces. React, Next.js, TypeScript, NestJS e PostgreSQL.",
+  /** Endereço público do site (usado em links de compartilhamento e no sitemap). */
+  url: "https://lillyggz.vercel.app",
 
   /** Coloque o PDF em /public e escreva o caminho (ex.: "/curriculo.pdf"). Vazio = botão não aparece. */
   resume: "",
 
   instagram: {
-    handle: "@Lillyz_dev",
-    url: "https://www.instagram.com/Lillyz_dev/",
+    handle: "@lillyz_dev",
+    url: "https://www.instagram.com/lillyz_dev/",
   },
 
   /** Vazio = o link não aparece no site. */
@@ -28,26 +23,42 @@ export const site = {
   },
 
   /**
-   * Destino do formulário de orçamento e do resumo que a Stella monta.
+   * Contato.
    * - whatsapp: número com DDI e DDD, só dígitos (ex.: "5511999999999").
-   * - email: usado se o whatsapp estiver vazio.
+   * - email: aparece no contato e é usado se o whatsapp estiver vazio.
    */
   contact: {
-    whatsapp: "(15) 998321088",
-    email: "limalia579@gmail.com",
+    whatsapp: "5515998321088",
+    /** Como o número aparece escrito no site. */
+    whatsappDisplay: "+55 15 99832-1088",
+    email: "lialimaa26@gmail.com",
   },
 } as const;
 
-/** Seções da página. O `id` é o mesmo usado no `id=""` de cada <section>. */
+/**
+ * Seções da página inicial, na ordem em que aparecem no menu.
+ * O `id` é o mesmo do `id=""` de cada <section> e não muda com o idioma.
+ * `navKey` aponta para o nome no dicionário (nav.*).
+ */
 export const sections = [
-  { id: "sobre", label: "Sobre", about: "quem é a Lia" },
-  { id: "skills", label: "Tecnologias", about: "tecnologias e ferramentas" },
-  { id: "projetos", label: "Projetos", about: "os projetos em destaque" },
-  { id: "esports", label: "E-sports", about: "o trabalho de design para e-sports" },
-  { id: "cosmos", label: "Cosmos", about: "foto astronômica do dia da NASA e a fase da Lua de hoje" },
-  { id: "contato", label: "Contato", about: "contato e redes" },
+  { id: "sobre", navKey: "about", about: "quem é a Lia" },
+  { id: "projetos", navKey: "projects", about: "os projetos em destaque" },
+  { id: "skills", navKey: "skills", about: "tecnologias e ferramentas" },
+  { id: "experiencia", navKey: "experience", about: "experiência profissional e formação" },
+  { id: "contato", navKey: "contact", about: "contato para vagas: e-mail, LinkedIn, GitHub e currículo" },
 ] as const;
 
 export type SectionId = (typeof sections)[number]["id"];
 
-export const navLinks = sections.map(({ id, label }) => ({ href: `#${id}`, label }));
+/** Outras páginas do site, que a Stella e a navegação rápida conhecem. */
+export const pages = [
+  { id: "stellaris", path: "/projetos/stellaris", about: "case completo do app Stellaris" },
+  { id: "freela", path: "/freela", about: "serviços de freela e pedido de orçamento" },
+] as const;
+
+export type PageId = (typeof pages)[number]["id"];
+
+/** Link do WhatsApp com uma mensagem já escrita. */
+export function whatsappLink(text: string) {
+  return `https://wa.me/${site.contact.whatsapp}?text=${encodeURIComponent(text)}`;
+}

@@ -3,14 +3,17 @@
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import Image from "next/image";
 import { useCallback, useEffect, useState } from "react";
+import { fmt } from "@/i18n/config";
+import { useI18n } from "@/i18n/I18nProvider";
 
 type Screen = { src: string; caption: string };
 
-const glass = "border border-white/10 bg-white/[0.03] backdrop-blur-md shadow-2xl shadow-purple-950/20";
 const roundButton =
-  "rounded-full border border-white/10 bg-white/[0.06] p-3 text-slate-300 transition hover:border-white/25 hover:text-white";
+  "rounded-full border border-white/15 bg-white/10 p-3 text-slate-200 transition hover:border-white/30 hover:text-white";
 
 export default function ScreenGallery({ screens }: { screens: readonly Screen[] }) {
+  const { t } = useI18n();
+  const labels = t.stellaris.gallery;
   // null = fechado; número = índice da tela aberta
   const [active, setActive] = useState<number | null>(null);
 
@@ -48,10 +51,10 @@ export default function ScreenGallery({ screens }: { screens: readonly Screen[] 
               type="button"
               onClick={() => setActive(index)}
               className="group block w-full text-left"
-              aria-label={`Ampliar tela: ${screen.caption}`}
+              aria-label={fmt(labels.zoom, { caption: screen.caption })}
             >
               <span
-                className={`${glass} relative block aspect-[9/20] overflow-hidden rounded-[1.6rem] p-1.5 transition duration-500 group-hover:-translate-y-1.5 group-hover:border-white/25 group-hover:shadow-[0_0_40px_rgba(129,140,248,0.3)]`}
+                className="glass relative block aspect-[9/20] overflow-hidden rounded-[1.6rem] p-1.5 transition duration-500 group-hover:-translate-y-1.5 group-hover:border-accent/40 group-hover:shadow-[0_0_40px_rgb(var(--accent)/0.3)]"
               >
                 <span className="relative block h-full w-full overflow-hidden rounded-[1.2rem] bg-black">
                   <Image
@@ -63,7 +66,7 @@ export default function ScreenGallery({ screens }: { screens: readonly Screen[] 
                   />
                 </span>
               </span>
-              <span className="mt-3 block text-xs leading-snug text-slate-400 transition group-hover:text-white">
+              <span className="mt-3 block text-xs leading-snug text-subtle transition group-hover:text-fg">
                 {screen.caption}
               </span>
             </button>
@@ -82,14 +85,14 @@ export default function ScreenGallery({ screens }: { screens: readonly Screen[] 
             if (event.target === event.currentTarget) close();
           }}
         >
-          <button type="button" onClick={close} aria-label="Fechar" autoFocus className={`absolute right-4 top-4 ${roundButton}`}>
+          <button type="button" onClick={close} aria-label={t.a11y.close} autoFocus className={`absolute right-4 top-4 ${roundButton}`}>
             <X aria-hidden="true" className="h-5 w-5" />
           </button>
 
           <button
             type="button"
             onClick={() => step(-1)}
-            aria-label="Tela anterior"
+            aria-label={labels.prev}
             className={`absolute left-3 top-1/2 -translate-y-1/2 sm:left-8 ${roundButton}`}
           >
             <ChevronLeft aria-hidden="true" className="h-5 w-5" />
@@ -110,7 +113,7 @@ export default function ScreenGallery({ screens }: { screens: readonly Screen[] 
           <button
             type="button"
             onClick={() => step(1)}
-            aria-label="Próxima tela"
+            aria-label={labels.next}
             className={`absolute right-3 top-1/2 -translate-y-1/2 sm:right-8 ${roundButton}`}
           >
             <ChevronRight aria-hidden="true" className="h-5 w-5" />

@@ -2,6 +2,12 @@ import type { Config } from "tailwindcss";
 
 const spaceGrotesk = ["var(--font-space-grotesk)", "system-ui", "sans-serif"];
 
+/**
+ * Lê uma variável CSS no formato "R G B" (definidas em globals.css)
+ * e ainda permite opacidade nas classes, por exemplo: bg-accent/20.
+ */
+const token = (name: string) => `rgb(var(--${name}) / <alpha-value>)`;
+
 const config: Config = {
   content: ["./src/**/*.{ts,tsx}"],
   theme: {
@@ -11,8 +17,18 @@ const config: Config = {
         sans: spaceGrotesk,
         mono: spaceGrotesk,
       },
+      // Cores com significado. Cada tema (claro/escuro) decide o valor de cada uma.
       colors: {
-        void: "#020208",
+        void: token("bg"),
+        bg: token("bg"),
+        surface: token("surface"),
+        fg: token("fg"),
+        muted: token("fg-muted"),
+        subtle: token("fg-subtle"),
+        accent: token("accent"),
+        "accent-2": token("accent-2"),
+        success: token("success"),
+        line: token("line"),
       },
       keyframes: {
         "modal-in": {

@@ -1,17 +1,16 @@
-// src/app/api/stella/route.ts
 // Rota do servidor: recebe a conversa, chama o modelo de IA e devolve a resposta.
 // A chave da API fica só aqui (variável de ambiente), nunca no navegador.
 
 import { NextResponse } from "next/server";
-import { sections } from "@/lib/site";
-import { STELLA_SYSTEM_PROMPT } from "@/lib/stella-knowledge";
+import { isLocale, type Locale } from "@/i18n/config";
+import { pages, sections } from "@/lib/site";
+import { buildStellaPrompt } from "@/lib/stella-knowledge";
 
 export const runtime = "nodejs";
 
 // Qualquer provedor compatível com o formato "chat completions" da OpenAI funciona.
 // Para trocar de provedor, mude só as variáveis de ambiente.
-const API_URL =
-  process.env.STELLA_API_URL ?? "https://api.groq.com/openai/v1/chat/completions";
+const API_URL = process.env.STELLA_API_URL ?? "https://api.groq.com/openai/v1/chat/completions";
 const MODEL = process.env.STELLA_MODEL ?? "openai/gpt-oss-120b";
 const API_KEY = process.env.STELLA_API_KEY;
 
@@ -37,18 +36,41 @@ function isLimited(ip: string): boolean {
   return false;
 }
 
-const SECTION_IDS: readonly string[] = sections.map((section) => section.id);
+// Destinos que a Stella pode abrir: seções da página inicial e outras páginas.
+const TARGETS: readonly string[] = [...sections.map((s) => s.id), ...pages.map((p) => p.id)];
+
+// Mensagens de erro nos dois idiomas.
+const ERRORS: Record<Locale, Record<"offline" | "limited" | "unreadable" | "empty" | "network" | "busy" | "provider" | "unclear" | "moving", string>> = {
+  pt: {
+    offline: "Meus sistemas ainda não foram ligados. Tente mais tarde.",
+    limited: "Muitas transmissões em pouco tempo. Aguarde alguns minutos e tente de novo.",
+    unreadable: "Não consegui ler a mensagem.",
+    empty: "Não recebi nenhuma mensagem.",
+    network: "Perdi o sinal por um instante. Tente de novo.",
+    busy: "Estou com muitas transmissões agora. Tente de novo em instantes.",
+    provider: "Tive uma interferência nos sistemas. Tente de novo.",
+    unclear: "Não captei essa. Pode repetir?",
+    moving: "Ajustando a rota.",
+  },
+  en: {
+    offline: "My systems aren't online yet. Please try again later.",
+    limited: "Too many transmissions in a short time. Wait a few minutes and try again.",
+    unreadable: "I couldn't read the message.",
+    empty: "I didn't receive any message.",
+    network: "I lost the signal for a moment. Please try again.",
+    busy: "I'm handling a lot of transmissions right now. Try again in a moment.",
+    provider: "I had some interference in my systems. Please try again.",
+    unclear: "I didn't catch that. Could you say it again?",
+    moving: "Adjusting course.",
+  },
+};
 
 type ChatMessage = { role: "user" | "assistant"; content: string };
 
 function isChatMessage(m: unknown): m is ChatMessage {
   if (typeof m !== "object" || m === null) return false;
   const { role, content } = m as Record<string, unknown>;
-  return (
-    (role === "user" || role === "assistant") &&
-    typeof content === "string" &&
-    content.trim().length > 0
-  );
+  return (role === "user" || role === "assistant") && typeof content === "string" && content.trim().length > 0;
 }
 
 function reply(text: string, status = 200, extra: Record<string, unknown> = {}) {
@@ -56,32 +78,35 @@ function reply(text: string, status = 200, extra: Record<string, unknown> = {}) 
 }
 
 export async function POST(req: Request) {
-  if (!API_KEY) {
-    console.error("[stella] STELLA_API_KEY não configurada");
-    return reply("Meus sistemas ainda não foram ligados. Tente mais tarde.", 500);
-  }
-
-  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anon";
-  if (isLimited(ip)) {
-    return reply("Muitas transmissões em pouco tempo. Aguarde alguns minutos e tente de novo.", 429);
-  }
-
   let body: unknown;
   try {
     body = await req.json();
   } catch {
-    return reply("Não consegui ler a mensagem.", 400);
+    return reply(ERRORS.pt.unreadable, 400);
   }
 
-  const raw = (body as { messages?: unknown })?.messages;
+  const { messages: raw, lang, page } = (body ?? {}) as { messages?: unknown; lang?: string; page?: unknown };
+  const locale: Locale = isLocale(lang) ? lang : "pt";
+  const errors = ERRORS[locale];
+
+  if (!API_KEY) {
+    console.error("[stella] STELLA_API_KEY não configurada");
+    return reply(errors.offline, 500);
+  }
+
+  const ip = req.headers.get("x-forwarded-for")?.split(",")[0]?.trim() || "anon";
+  if (isLimited(ip)) return reply(errors.limited, 429);
+
   const messages: ChatMessage[] = (Array.isArray(raw) ? raw : [])
     .filter(isChatMessage)
     .slice(-MAX_HISTORY)
     .map((m) => ({ role: m.role, content: m.content.slice(0, MAX_CHARS) }));
 
   if (messages.length === 0 || messages[messages.length - 1].role !== "user") {
-    return reply("Não recebi nenhuma mensagem.", 400);
+    return reply(errors.empty, 400);
   }
+
+  const currentPage = typeof page === "string" ? page.slice(0, 120) : "/";
 
   let res: Response;
   try {
@@ -93,22 +118,19 @@ export async function POST(req: Request) {
       },
       body: JSON.stringify({
         model: MODEL,
-        messages: [{ role: "system", content: STELLA_SYSTEM_PROMPT }, ...messages],
+        messages: [{ role: "system", content: buildStellaPrompt(locale, currentPage) }, ...messages],
         temperature: 0.6,
         max_tokens: 1000,
       }),
     });
   } catch (err) {
     console.error("[stella] falha de rede", err);
-    return reply("Perdi o sinal por um instante. Tente de novo.", 502);
+    return reply(errors.network, 502);
   }
 
   if (!res.ok) {
     console.error("[stella] erro do provedor", res.status, await res.text().catch(() => ""));
-    if (res.status === 429) {
-      return reply("Estou com muitas transmissões agora. Tente de novo em instantes.", 429);
-    }
-    return reply("Tive uma interferência nos sistemas. Tente de novo.", 502);
+    return reply(res.status === 429 ? errors.busy : errors.provider, res.status === 429 ? 429 : 502);
   }
 
   const data = await res.json();
@@ -119,11 +141,11 @@ export async function POST(req: Request) {
 
   // Comandos especiais definidos no prompt
   const target = text.match(/\[\[\s*ir:\s*([a-z-]+)\s*\]\]/i)?.[1]?.toLowerCase();
-  const navigate = target && SECTION_IDS.includes(target) ? target : null;
+  const navigate = target && TARGETS.includes(target) ? target : null;
   const orcamento = text.match(/\[\[\s*orcamento:\s*([\s\S]*?)\]\]/i)?.[1]?.trim() ?? null;
   text = text.replace(/\[\[[\s\S]*?\]\]/g, "").trim();
 
-  if (!text) text = navigate ? "Ajustando a rota." : "Não captei essa. Pode repetir?";
+  if (!text) text = navigate ? errors.moving : errors.unclear;
 
   return reply(text, 200, { navigate, orcamento });
 }

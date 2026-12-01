@@ -5,15 +5,19 @@ import { HYPERSPACE_EVENT, THEME_EVENT, readTheme, type NebulaTheme } from "@/li
 
 /**
  * Fundo espacial em Canvas 2D:
- * - nebulosa e faixa galáctica pré-renderizadas (custo zero por frame);
+ * - nebulosa e faixa de poeira estelar pré-renderizadas (custo zero por frame);
+ * - galáxia espiral: desenhada UMA vez numa imagem separada e depois só girada a cada frame,
+ *   então milhares de estrelas custam o mesmo que uma única imagem;
  * - estrelas em camadas com paralaxe e cintilação;
- * - buraco negro com disco de acreção em órbita e lente gravitacional
- *   (as estrelas próximas são desviadas ao redor do horizonte);
  * - estrelas cadentes;
  * - dobra espacial: as estrelas viram riscos quando a página rola rápido;
  * - salto no hiperespaço (evento disparado pelo easter egg);
  * - temas de nebulosa (azul, rosa, verde);
  * - tudo reage suavemente ao ponteiro e ao scroll.
+ *
+ * Dois modos:
+ * - "sky" (padrão): céu em tela cheia, fixo atrás do site (tema escuro);
+ * - "lens": o mesmo céu dentro do elemento pai, como se visto por uma luneta (tema claro).
  */
 
 type Star = {
@@ -27,15 +31,6 @@ type Star = {
   color: string;
 };
 
-type Dust = {
-  orbit: number; // raio da órbita, em múltiplos do horizonte
-  angle: number;
-  speed: number;
-  size: number;
-  alpha: number;
-  color: string;
-};
-
 type Meteor = {
   x: number;
   y: number;
@@ -46,40 +41,133 @@ type Meteor = {
   length: number;
 };
 
+type SpaceBackgroundProps = {
+  variant?: "sky" | "lens";
+};
+
 const TAU = Math.PI * 2;
-const STAR_COLORS = ["255,255,255", "219,234,254", "165,180,252", "216,180,254", "125,211,252"];
+const STAR_COLORS = ["255,255,255", "219,234,254", "186,230,253", "165,180,252", "125,211,252"];
 
 /** Nuvens de cada tema de nebulosa: posição (0–1), raio, cor "r,g,b" e opacidade. */
 const NEBULAS: Record<NebulaTheme, { x: number; y: number; r: number; color: string; alpha: number }[]> = {
+  // Azul: as mesmas cores da entrada (preto-azulado, halo azul e ciano).
   azul: [
-    { x: 0.7, y: 0.4, r: 0.55, color: "37,99,235", alpha: 0.2 },
-    { x: 0.18, y: 0.78, r: 0.5, color: "147,51,234", alpha: 0.16 },
-    { x: 0.08, y: 0.1, r: 0.42, color: "79,70,229", alpha: 0.12 },
-    { x: 0.92, y: 0.92, r: 0.38, color: "34,211,238", alpha: 0.06 },
+    { x: 0.72, y: 0.4, r: 0.5, color: "37,99,235", alpha: 0.14 },
+    { x: 0.2, y: 0.8, r: 0.5, color: "30,58,138", alpha: 0.14 },
+    { x: 0.06, y: 0.12, r: 0.4, color: "56,189,248", alpha: 0.05 },
+    { x: 0.92, y: 0.92, r: 0.38, color: "99,102,241", alpha: 0.06 },
   ],
   rosa: [
-    { x: 0.7, y: 0.4, r: 0.55, color: "192,38,211", alpha: 0.17 },
-    { x: 0.18, y: 0.78, r: 0.5, color: "225,29,72", alpha: 0.13 },
-    { x: 0.08, y: 0.1, r: 0.42, color: "124,58,237", alpha: 0.13 },
-    { x: 0.92, y: 0.92, r: 0.38, color: "251,113,133", alpha: 0.07 },
+    { x: 0.7, y: 0.4, r: 0.55, color: "192,38,211", alpha: 0.15 },
+    { x: 0.18, y: 0.78, r: 0.5, color: "225,29,72", alpha: 0.12 },
+    { x: 0.08, y: 0.1, r: 0.42, color: "124,58,237", alpha: 0.12 },
+    { x: 0.92, y: 0.92, r: 0.38, color: "251,113,133", alpha: 0.06 },
   ],
   verde: [
-    { x: 0.7, y: 0.4, r: 0.55, color: "13,148,136", alpha: 0.19 },
-    { x: 0.18, y: 0.78, r: 0.5, color: "37,99,235", alpha: 0.14 },
-    { x: 0.08, y: 0.1, r: 0.42, color: "5,150,105", alpha: 0.12 },
+    { x: 0.7, y: 0.4, r: 0.55, color: "13,148,136", alpha: 0.17 },
+    { x: 0.18, y: 0.78, r: 0.5, color: "37,99,235", alpha: 0.13 },
+    { x: 0.08, y: 0.1, r: 0.42, color: "5,150,105", alpha: 0.11 },
     { x: 0.92, y: 0.92, r: 0.38, color: "163,230,53", alpha: 0.05 },
   ],
 };
+
+/** Cores da galáxia: núcleo quente (âmbar/branco), braços frios (azul/ciano) e berçários rosados. */
+const CORE_COLORS = ["255,244,230", "253,224,180", "255,255,255"];
+const ARM_COLORS = ["186,230,253", "147,197,253", "125,211,252", "199,210,254", "255,255,255"];
+const NURSERY_COLOR = "244,114,182";
 
 const rand = (min: number, max: number) => min + Math.random() * (max - min);
 const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const pick = <T,>(items: readonly T[]): T => items[Math.floor(Math.random() * items.length)];
 const gauss = () => (Math.random() + Math.random() + Math.random() - 1.5) / 1.5;
 
-export default function SpaceBackground() {
+/**
+ * Desenha uma galáxia espiral vista de frente numa imagem quadrada.
+ * Depois, a cada frame, essa imagem é girada e achatada para parecer inclinada.
+ */
+function buildGalaxy(radius: number, dpr: number) {
+  const size = Math.ceil(radius * 2 * dpr);
+  const layer = document.createElement("canvas");
+  layer.width = size;
+  layer.height = size;
+  const g = layer.getContext("2d");
+  if (!g) return null;
+
+  g.scale(dpr, dpr);
+  g.translate(radius, radius);
+  g.globalCompositeOperation = "lighter";
+
+  // Brilho difuso do disco
+  const disk = g.createRadialGradient(0, 0, 0, 0, 0, radius);
+  disk.addColorStop(0, "rgba(253,224,180,0.35)");
+  disk.addColorStop(0.18, "rgba(186,230,253,0.12)");
+  disk.addColorStop(0.55, "rgba(59,130,246,0.05)");
+  disk.addColorStop(1, "rgba(59,130,246,0)");
+  g.fillStyle = disk;
+  g.beginPath();
+  g.arc(0, 0, radius, 0, TAU);
+  g.fill();
+
+  const arms = 2;
+  const windings = 0.85; // quanto cada braço gira até a borda (menos voltas = espiral mais aberta e visível)
+  const total = Math.floor(clamp(radius * 34, 4000, 12000));
+
+  /** Ponto no centro de um braço, a uma distância t (0 = centro, 1 = borda). */
+  const armPoint = (arm: number, t: number) => {
+    const angle = (arm / arms) * TAU + t * windings * TAU;
+    return { angle, r: t * radius * 0.95 };
+  };
+
+  // Nuvens de luz ao longo dos braços: dão o brilho difuso de uma galáxia de verdade.
+  for (let i = 0; i < 70; i++) {
+    const t = 0.12 + Math.random() * 0.8;
+    const { angle, r } = armPoint(i % arms, t);
+    const x = Math.cos(angle) * r;
+    const y = Math.sin(angle) * r;
+    const size = radius * rand(0.08, 0.16) * (1 - t * 0.4);
+    const glow = g.createRadialGradient(x, y, 0, x, y, size);
+    glow.addColorStop(0, `rgba(96,165,250,${rand(0.05, 0.1)})`);
+    glow.addColorStop(1, "rgba(96,165,250,0)");
+    g.fillStyle = glow;
+    g.fillRect(x - size, y - size, size * 2, size * 2);
+  }
+
+  for (let i = 0; i < total; i++) {
+    const arm = i % arms;
+    const t = Math.random() ** 0.8;
+    const point = armPoint(arm, t);
+    // Espalhamento: largo perto do centro, mais fino nas pontas dos braços.
+    const angle = point.angle + gauss() * 0.22 * (1 - t * 0.5);
+    const r = point.r + gauss() * radius * 0.06;
+    const x = Math.cos(angle) * r;
+    const y = Math.sin(angle) * r;
+
+    const isCore = t < 0.16;
+    const isNursery = !isCore && Math.random() < 0.015;
+    const color = isCore ? pick(CORE_COLORS) : isNursery ? NURSERY_COLOR : pick(ARM_COLORS);
+    const alpha = isCore ? rand(0.3, 0.85) : rand(0.2, 0.85) * (1 - t * 0.5);
+    const dot = isNursery ? rand(1.4, 2.6) : rand(0.5, 1.6);
+
+    g.fillStyle = `rgba(${color},${alpha})`;
+    g.fillRect(x, y, dot, dot);
+  }
+
+  // Poeira fora dos braços: dá volume ao disco
+  for (let i = 0; i < total * 0.3; i++) {
+    const r = Math.random() ** 0.7 * radius * 0.85;
+    const angle = Math.random() * TAU;
+    g.fillStyle = `rgba(${pick(ARM_COLORS)},${rand(0.05, 0.22)})`;
+    g.fillRect(Math.cos(angle) * r, Math.sin(angle) * r, 0.8, 0.8);
+  }
+
+  return layer;
+}
+
+export default function SpaceBackground({ variant = "sky" }: SpaceBackgroundProps) {
   const canvasRef = useRef<HTMLCanvasElement>(null);
 
   useEffect(() => {
+    const lens = variant === "lens";
     const canvas = canvasRef.current;
     if (!canvas) return;
     const ctx = canvas.getContext("2d", { alpha: false });
@@ -90,14 +178,16 @@ export default function SpaceBackground() {
 
     let width = 0;
     let height = 0;
-    let horizon = 0;
+    let dpr = 1;
+    let galaxyRadius = 0;
     let stars: Star[] = [];
-    let dust: Dust[] = [];
     let meteors: Meteor[] = [];
     let nebula: HTMLCanvasElement | null = null;
+    let galaxy: HTMLCanvasElement | null = null;
 
     const pointer = { x: 0, y: 0, targetX: 0, targetY: 0 };
-    let scrollY = window.scrollY;
+    // Na luneta o céu não acompanha o scroll: ele se move junto com o hero.
+    let scrollY = lens ? 0 : window.scrollY;
     let frame = 0;
     let last = 0;
     let time = 0;
@@ -120,9 +210,8 @@ export default function SpaceBackground() {
       g.fillRect(0, 0, layer.width, layer.height);
 
       const reach = Math.max(layer.width, layer.height);
-      const clouds = NEBULAS[theme];
       g.globalCompositeOperation = "lighter";
-      for (const cloud of clouds) {
+      for (const cloud of NEBULAS[theme]) {
         const cx = cloud.x * layer.width;
         const cy = cloud.y * layer.height;
         const gradient = g.createRadialGradient(cx, cy, 0, cx, cy, cloud.r * reach);
@@ -132,7 +221,7 @@ export default function SpaceBackground() {
         g.fillRect(0, 0, layer.width, layer.height);
       }
 
-      // Faixa galáctica: poeira estelar densa atravessando a tela na diagonal.
+      // Faixa de poeira estelar atravessando a tela na diagonal (a Via Láctea ao fundo).
       const startX = -0.1 * layer.width;
       const startY = 0.98 * layer.height;
       const endX = 1.1 * layer.width;
@@ -141,7 +230,7 @@ export default function SpaceBackground() {
       const normalX = -(endY - startY) / bandLength;
       const normalY = (endX - startX) / bandLength;
       const spread = layer.height * 0.13;
-      const grains = Math.min(2600, Math.floor((layer.width * layer.height) / 520));
+      const grains = Math.min(1800, Math.floor((layer.width * layer.height) / 700));
 
       for (let i = 0; i < grains; i++) {
         const along = Math.random();
@@ -158,7 +247,7 @@ export default function SpaceBackground() {
     };
 
     const buildStars = () => {
-      const count = clamp(Math.floor((width * height) / 4200), 140, 460);
+      const count = clamp(Math.floor((width * height) / 5200), lens ? 60 : 120, 320);
       stars = Array.from({ length: count }, () => {
         const depth = Math.random() ** 2 * 0.9 + 0.1; // maioria distante, poucas próximas
         return {
@@ -174,51 +263,33 @@ export default function SpaceBackground() {
       });
     };
 
-    const buildDust = () => {
-      const count = width < 768 ? 420 : 1100;
-      dust = Array.from({ length: count }, () => {
-        const orbit = 1.45 + Math.random() ** 1.7 * 3.9;
-        const heat = 1 - (orbit - 1.45) / 3.9; // 1 = borda interna, quente
-        // Borda interna quente (âmbar), esfriando para azul e violeta nas órbitas de fora.
-        const color =
-          heat > 0.9
-            ? "253,186,116"
-            : heat > 0.76
-              ? "255,237,213"
-              : heat > 0.5
-                ? "125,211,252"
-                : heat > 0.24
-                  ? "129,140,248"
-                  : "192,132,252";
-        return {
-          orbit: orbit + gauss() * 0.08,
-          angle: rand(0, TAU),
-          speed: 0.34 * (1.45 / orbit) ** 1.5 * rand(0.85, 1.15),
-          size: rand(0.6, 1.9) + heat * 0.6,
-          alpha: rand(0.3, 1) * (0.4 + heat * 0.6),
-          color,
-        };
-      });
-    };
-
     const resize = (force = false) => {
-      const nextWidth = window.innerWidth;
-      const nextHeight = window.innerHeight;
+      // Céu: tamanho da janela. Luneta: tamanho do elemento onde o canvas está.
+      const rect = canvas.getBoundingClientRect();
+      const nextWidth = lens ? Math.round(rect.width) : window.innerWidth;
+      const nextHeight = lens ? Math.round(rect.height) : window.innerHeight;
+      // Escondido (display: none) mede 0: não há o que desenhar ainda.
+      if (nextWidth === 0 || nextHeight === 0) return;
       // No celular a barra de endereço muda a altura o tempo todo: ignore variações pequenas.
       if (!force && nextWidth === width && Math.abs(nextHeight - height) < 140) return;
 
       width = nextWidth;
       height = nextHeight;
-      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      // Até 1,5x: acima disso a diferença não aparece, mas o custo de desenhar dobra.
+      dpr = Math.min(window.devicePixelRatio || 1, 1.5);
       canvas.width = Math.floor(width * dpr);
       canvas.height = Math.floor(height * dpr);
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-      // O buraco negro é o protagonista do hero: grande no desktop, contido no celular.
-      horizon = width < 768 ? clamp(width * 0.095, 34, 60) : clamp(Math.min(width, height) * 0.12, 70, 140);
+      // A galáxia é a protagonista do hero: grande no computador, contida no celular.
+      galaxyRadius = lens
+        ? Math.min(width, height) * 0.47
+        : width < 768
+          ? clamp(width * 0.3, 100, 190)
+          : clamp(Math.min(width, height) * 0.4, 200, 420);
       nebula = buildNebula();
+      galaxy = buildGalaxy(galaxyRadius, dpr);
       buildStars();
-      buildDust();
       if (reducedMotion) draw(0);
     };
 
@@ -252,14 +323,13 @@ export default function SpaceBackground() {
       const surge = burst * burst;
 
       const compact = width < 768;
-      const holeX = width * (compact ? 0.8 : 0.75) + pointer.x * 28;
-      const holeY = height * (compact ? 0.2 : 0.42) + pointer.y * 20 - scrollY * 0.18;
-      const tilt = -0.36 + pointer.x * 0.12;
-      const squash = clamp(0.3 + pointer.y * 0.06, 0.18, 0.42);
-      const cosTilt = Math.cos(tilt);
-      const sinTilt = Math.sin(tilt);
+      // Na luneta a galáxia fica no centro do círculo.
+      const centerX = lens ? width / 2 + pointer.x * 8 : width * (compact ? 0.8 : 0.75) + pointer.x * 28;
+      const centerY = lens
+        ? height / 2 + pointer.y * 6
+        : height * (compact ? 0.2 : 0.42) + pointer.y * 20 - scrollY * 0.18;
 
-      // 1. Nebulosa + faixa galáctica
+      // 1. Nebulosa + faixa de poeira estelar
       ctx.globalCompositeOperation = "source-over";
       if (nebula) {
         ctx.drawImage(nebula, -NEBULA_MARGIN - pointer.x * 14, -NEBULA_MARGIN - pointer.y * 14);
@@ -270,39 +340,22 @@ export default function SpaceBackground() {
 
       ctx.globalCompositeOperation = "lighter";
 
-      // 2. Estrelas, com lente gravitacional perto do buraco negro
+      // 2. Estrelas
       const span = height * 1.1;
-      const lensRange = horizon * 7;
-      const einstein = horizon * 0.95;
       for (const star of stars) {
-        let x = star.x * width - pointer.x * star.depth * 26;
-        let y =
+        const x = star.x * width - pointer.x * star.depth * 26;
+        const y =
           ((((star.y * span - scrollY * 0.05 * star.depth - pointer.y * star.depth * 18) % span) + span) % span) -
           height * 0.05;
-        let boost = 1;
-
-        const dx = x - holeX;
-        const dy = y - holeY;
-        const distance = Math.max(Math.hypot(dx, dy), 1);
-        if (distance < lensRange) {
-          const falloff = (1 - distance / lensRange) ** 2;
-          const bent = distance + ((einstein * einstein) / distance) * falloff;
-          const scale = bent / distance;
-          x = holeX + dx * scale;
-          y = holeY + dy * scale;
-          boost = 1 + falloff * 0.9; // a luz se concentra perto do anel
-        }
 
         const twinkle = 0.62 + 0.38 * Math.sin(time * star.speed + star.phase);
-        const alpha = Math.min(1, star.alpha * twinkle * boost);
+        const alpha = Math.min(1, star.alpha * twinkle);
 
         // Riscos: verticais na dobra do scroll, radiais (a partir do centro) no hiperespaço.
         const streakY = warp * (0.3 + star.depth) * 150;
-        const fromCenterX = x - width / 2;
-        const fromCenterY = y - height / 2;
         const radial = surge * star.depth * 0.55;
-        const tailX = fromCenterX * radial;
-        const tailY = fromCenterY * radial + streakY;
+        const tailX = (x - width / 2) * radial;
+        const tailY = (y - height / 2) * radial + streakY;
         if (Math.abs(tailX) + Math.abs(tailY) > 2) {
           ctx.strokeStyle = `rgba(${star.color},${alpha * 0.85})`;
           ctx.lineWidth = Math.max(0.6, star.size * 0.7);
@@ -323,105 +376,39 @@ export default function SpaceBackground() {
         }
       }
 
-      // 3. Halo do buraco negro
-      const halo = ctx.createRadialGradient(holeX, holeY, horizon * 0.9, holeX, holeY, horizon * 5.2);
-      halo.addColorStop(0, "rgba(99,102,241,0.34)");
-      halo.addColorStop(0.35, "rgba(124,58,237,0.13)");
-      halo.addColorStop(1, "rgba(124,58,237,0)");
-      ctx.fillStyle = halo;
-      ctx.fillRect(holeX - horizon * 5.2, holeY - horizon * 5.2, horizon * 10.4, horizon * 10.4);
+      // 3. Galáxia: a imagem pronta, inclinada, achatada e girando devagar.
+      // Fora da tela (depois de rolar a página), não desenha o que ninguém vê.
+      if (galaxy && centerY + galaxyRadius > 0) {
+        const tilt = -0.42 + pointer.x * 0.1;
+        const squash = clamp(0.58 + pointer.y * 0.06, 0.45, 0.7);
 
-      // Brilho difuso do disco de acreção (metade de trás ou da frente).
-      const discGlow = (front: boolean) => {
+        // Halo azul em volta, as mesmas cores da entrada
+        const halo = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, galaxyRadius * 1.25);
+        halo.addColorStop(0, "rgba(56,189,248,0.16)");
+        halo.addColorStop(0.45, "rgba(99,102,241,0.07)");
+        halo.addColorStop(1, "rgba(99,102,241,0)");
+        ctx.fillStyle = halo;
+        ctx.fillRect(centerX - galaxyRadius * 1.25, centerY - galaxyRadius * 1.25, galaxyRadius * 2.5, galaxyRadius * 2.5);
+
         ctx.save();
-        ctx.translate(holeX, holeY);
+        ctx.translate(centerX, centerY);
         ctx.rotate(tilt);
         ctx.scale(1, squash);
-        ctx.beginPath();
-        ctx.rect(-horizon * 6, front ? 0 : -horizon * 6, horizon * 12, horizon * 6);
-        ctx.clip();
-        const glow = ctx.createRadialGradient(0, 0, horizon * 1.15, 0, 0, horizon * 4.6);
-        glow.addColorStop(0, "rgba(255,237,213,0)");
-        glow.addColorStop(0.035, "rgba(255,241,224,0.9)");
-        glow.addColorStop(0.1, "rgba(253,186,116,0.42)");
-        glow.addColorStop(0.2, "rgba(125,211,252,0.26)");
-        glow.addColorStop(0.42, "rgba(96,165,250,0.15)");
-        glow.addColorStop(0.72, "rgba(139,92,246,0.07)");
-        glow.addColorStop(1, "rgba(139,92,246,0)");
-        ctx.fillStyle = glow;
-        ctx.beginPath();
-        ctx.arc(0, 0, horizon * 4.6, 0, TAU);
-        ctx.fill();
+        ctx.rotate(-time * 0.035); // uma volta a cada ~3 minutos
+        ctx.drawImage(galaxy, -galaxyRadius, -galaxyRadius, galaxyRadius * 2, galaxyRadius * 2);
         ctx.restore();
-      };
 
-      // Poeira em órbita: metade de trás antes do horizonte, metade da frente depois.
-      const drawDust = (front: boolean) => {
-        for (const grain of dust) {
-          if (Math.sin(grain.angle) > 0 !== front) continue;
-          const radius = grain.orbit * horizon;
-          const ex = Math.cos(grain.angle) * radius;
-          const ey = Math.sin(grain.angle) * radius * squash;
-          const x = holeX + ex * cosTilt - ey * sinTilt;
-          const y = holeY + ex * sinTilt + ey * cosTilt;
-          // Efeito Doppler: o lado que vem na nossa direção brilha mais.
-          const doppler = 0.7 + 0.3 * Math.cos(grain.angle);
-          ctx.fillStyle = `rgba(${grain.color},${grain.alpha * doppler})`;
-          ctx.fillRect(x, y, grain.size, grain.size);
-        }
-      };
-
-      for (const grain of dust) grain.angle = (grain.angle + grain.speed * dt) % TAU;
-
-      discGlow(false);
-      drawDust(false);
-
-      // 4. Sombra do horizonte de eventos + anel de fótons
-      ctx.globalCompositeOperation = "source-over";
-      const shadow = ctx.createRadialGradient(holeX, holeY, horizon * 0.85, holeX, holeY, horizon * 1.18);
-      shadow.addColorStop(0, "rgba(0,0,0,1)");
-      shadow.addColorStop(1, "rgba(0,0,0,0)");
-      ctx.fillStyle = shadow;
-      ctx.beginPath();
-      ctx.arc(holeX, holeY, horizon * 1.18, 0, TAU);
-      ctx.fill();
-
-      ctx.globalCompositeOperation = "lighter";
-
-      // Anel de fótons: brilho difuso colado ao horizonte, sem contorno duro.
-      const ring = ctx.createRadialGradient(holeX, holeY, horizon * 0.96, holeX, holeY, horizon * 1.55);
-      ring.addColorStop(0, "rgba(255,237,213,0)");
-      ring.addColorStop(0.08, "rgba(255,237,213,0.5)");
-      ring.addColorStop(0.2, "rgba(186,230,253,0.22)");
-      ring.addColorStop(0.5, "rgba(129,140,248,0.08)");
-      ring.addColorStop(1, "rgba(129,140,248,0)");
-      ctx.fillStyle = ring;
-      ctx.beginPath();
-      ctx.arc(holeX, holeY, horizon * 1.55, 0, TAU);
-      ctx.fill();
-
-      // Linha fina do anel, mais intensa no lado do disco que gira na nossa direção (Doppler).
-      ctx.save();
-      const beam = ctx.createLinearGradient(
-        holeX - cosTilt * horizon,
-        holeY - sinTilt * horizon,
-        holeX + cosTilt * horizon,
-        holeY + sinTilt * horizon,
-      );
-      beam.addColorStop(0, "rgba(255,255,255,0.06)");
-      beam.addColorStop(0.5, "rgba(255,244,230,0.3)");
-      beam.addColorStop(1, "rgba(255,255,255,0.85)");
-      ctx.shadowColor = "rgba(253,186,116,0.9)";
-      ctx.shadowBlur = horizon * 0.22;
-      ctx.strokeStyle = beam;
-      ctx.lineWidth = Math.max(1, horizon * 0.011);
-      ctx.beginPath();
-      ctx.arc(holeX, holeY, horizon * 1.02, 0, TAU);
-      ctx.stroke();
-      ctx.restore();
-
-      discGlow(true);
-      drawDust(true);
+        // Núcleo brilhante (âmbar), por cima, sem achatar
+        const core = ctx.createRadialGradient(centerX, centerY, 0, centerX, centerY, galaxyRadius * 0.22);
+        core.addColorStop(0, "rgba(255,250,240,0.95)");
+        core.addColorStop(0.2, "rgba(253,224,180,0.55)");
+        core.addColorStop(0.6, "rgba(251,191,36,0.12)");
+        core.addColorStop(1, "rgba(251,191,36,0)");
+        ctx.fillStyle = core;
+        ctx.beginPath();
+        ctx.arc(centerX, centerY, galaxyRadius * 0.22, 0, TAU);
+        ctx.fill();
+      }
 
       // Clarão do salto no hiperespaço
       if (burst > 0.72) {
@@ -429,7 +416,7 @@ export default function SpaceBackground() {
         ctx.fillRect(0, 0, width, height);
       }
 
-      // 5. Estrelas cadentes
+      // 4. Estrelas cadentes
       if (!reducedMotion) {
         if (time >= nextMeteor) {
           spawnMeteor();
@@ -443,14 +430,14 @@ export default function SpaceBackground() {
           meteor.y += meteor.vy * dt;
 
           const fade = Math.sin(Math.PI * clamp(meteor.age / meteor.life, 0, 1));
-          const velocity = Math.hypot(meteor.vx, meteor.vy);
-          const tailX = meteor.x - (meteor.vx / velocity) * meteor.length;
-          const tailY = meteor.y - (meteor.vy / velocity) * meteor.length;
+          const speed = Math.hypot(meteor.vx, meteor.vy);
+          const tailX = meteor.x - (meteor.vx / speed) * meteor.length;
+          const tailY = meteor.y - (meteor.vy / speed) * meteor.length;
 
           const trail = ctx.createLinearGradient(meteor.x, meteor.y, tailX, tailY);
           trail.addColorStop(0, `rgba(255,255,255,${0.95 * fade})`);
           trail.addColorStop(0.25, `rgba(147,197,253,${0.55 * fade})`);
-          trail.addColorStop(1, "rgba(168,85,247,0)");
+          trail.addColorStop(1, "rgba(99,102,241,0)");
           ctx.strokeStyle = trail;
           ctx.lineWidth = 1.6;
           ctx.beginPath();
@@ -468,10 +455,17 @@ export default function SpaceBackground() {
 
     /* ---------- loop e eventos ---------- */
 
+    // Escondido pelo tema (display: none): não gasta processamento desenhando.
+    const isHidden = () => canvas.getClientRects().length === 0;
+
+    // No topo da página: 60 quadros por segundo. Depois de rolar: 30, que é suficiente para o fundo.
     const tick = (now: number) => {
-      const dt = Math.min((now - last) / 1000, 0.05);
-      last = now;
-      draw(dt);
+      const minFrame = !lens && scrollY > height * 0.8 ? 1000 / 30 : 0;
+      if (now - last >= minFrame - 1) {
+        const dt = Math.min((now - last) / 1000, 0.05);
+        last = now;
+        if (width > 0 && !isHidden()) draw(dt);
+      }
       frame = requestAnimationFrame(tick);
     };
 
@@ -487,11 +481,11 @@ export default function SpaceBackground() {
     };
 
     const onPointerMove = (event: PointerEvent) => {
-      pointer.targetX = (event.clientX / width) * 2 - 1;
-      pointer.targetY = (event.clientY / height) * 2 - 1;
+      pointer.targetX = (event.clientX / window.innerWidth) * 2 - 1;
+      pointer.targetY = (event.clientY / window.innerHeight) * 2 - 1;
     };
     const onScroll = () => {
-      scrollY = window.scrollY;
+      if (!lens) scrollY = window.scrollY;
     };
     const onResize = () => resize();
     const onTheme = (event: Event) => {
@@ -507,6 +501,10 @@ export default function SpaceBackground() {
     resize(true);
     start();
 
+    // Quando o tema troca, o canvas aparece ou some e muda de tamanho: redesenha a cena.
+    const observer = new ResizeObserver(() => resize());
+    observer.observe(canvas);
+
     window.addEventListener("pointermove", onPointerMove, { passive: true });
     window.addEventListener("scroll", onScroll, { passive: true });
     window.addEventListener("resize", onResize);
@@ -516,6 +514,7 @@ export default function SpaceBackground() {
 
     return () => {
       stop();
+      observer.disconnect();
       window.removeEventListener("pointermove", onPointerMove);
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", onResize);
@@ -523,7 +522,8 @@ export default function SpaceBackground() {
       window.removeEventListener(HYPERSPACE_EVENT, onHyperspace);
       document.removeEventListener("visibilitychange", onVisibility);
     };
-  }, []);
+  }, [variant]);
 
-  return <canvas ref={canvasRef} aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 h-full w-full" />;
+  const position = variant === "lens" ? "absolute" : "fixed z-0";
+  return <canvas ref={canvasRef} aria-hidden="true" className={`pointer-events-none ${position} inset-0 h-full w-full`} />;
 }

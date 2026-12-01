@@ -2,27 +2,30 @@
 
 import { Eye, EyeOff, Palette } from "lucide-react";
 import { useEffect, useState } from "react";
+import { fmt } from "@/i18n/config";
+import { useI18n } from "@/i18n/I18nProvider";
 import { nebulaThemes, readTheme, setTheme, type NebulaTheme } from "@/lib/space-events";
 
-const themeInfo: Record<NebulaTheme, { label: string; color: string }> = {
-  azul: { label: "Nebulosa azul", color: "#60a5fa" },
-  rosa: { label: "Nebulosa rosa", color: "#f472b6" },
-  verde: { label: "Nebulosa verde", color: "#34d399" },
+const swatch: Record<NebulaTheme, string> = {
+  azul: "#60a5fa",
+  rosa: "#f472b6",
+  verde: "#34d399",
 };
 
 const buttonClass =
-  "flex h-11 items-center justify-center gap-2 rounded-full border border-white/10 bg-[#0a0a18]/70 text-slate-200 backdrop-blur-md transition duration-300 hover:border-white/25 hover:text-white";
+  "flex h-11 items-center justify-center gap-2 rounded-full border border-line/10 bg-surface/80 text-muted transition duration-300 hover:border-line/25 hover:text-fg";
 
 /**
- * Controles do céu, no canto inferior esquerdo:
+ * Controles do céu (só no tema escuro), no canto inferior esquerdo:
  * - modo observatório: esconde o conteúdo e deixa só o fundo animado;
- * - tema da nebulosa: alterna as cores do fundo.
+ * - cor da nebulosa: alterna as cores do fundo.
  */
 export default function SpaceControls() {
+  const { t } = useI18n();
   const [observatory, setObservatory] = useState(false);
-  const [theme, setCurrentTheme] = useState<NebulaTheme>("azul");
+  const [nebula, setNebula] = useState<NebulaTheme>("azul");
 
-  useEffect(() => setCurrentTheme(readTheme()), []);
+  useEffect(() => setNebula(readTheme()), []);
 
   // O CSS (globals.css) esconde o conteúdo enquanto <html> tiver data-observatory.
   useEffect(() => {
@@ -42,11 +45,13 @@ export default function SpaceControls() {
     };
   }, [observatory]);
 
-  const nextTheme = () => {
-    const next = nebulaThemes[(nebulaThemes.indexOf(theme) + 1) % nebulaThemes.length];
-    setCurrentTheme(next);
+  const nextNebula = () => {
+    const next = nebulaThemes[(nebulaThemes.indexOf(nebula) + 1) % nebulaThemes.length];
+    setNebula(next);
     setTheme(next);
   };
+
+  const nebulaLabel = fmt(t.space.nebula, { name: t.space.nebulas[nebula] });
 
   return (
     <div className="fixed bottom-4 left-4 z-40 flex items-center gap-2 sm:bottom-6 sm:left-6">
@@ -54,30 +59,30 @@ export default function SpaceControls() {
         type="button"
         onClick={() => setObservatory((current) => !current)}
         aria-pressed={observatory}
-        title={observatory ? "Voltar ao site" : "Modo observatório: ver só o céu"}
+        title={observatory ? t.space.observatoryOff : t.space.observatoryOn}
         className={`${buttonClass} ${observatory ? "px-4" : "w-11"}`}
       >
         {observatory ? (
           <>
             <EyeOff aria-hidden="true" className="h-[18px] w-[18px]" />
-            <span className="text-sm font-medium">Voltar ao site</span>
+            <span className="text-sm font-medium">{t.space.observatoryOff}</span>
           </>
         ) : (
           <>
             <Eye aria-hidden="true" className="h-[18px] w-[18px]" />
-            <span className="sr-only">Modo observatório: ver só o céu</span>
+            <span className="sr-only">{t.space.observatoryOn}</span>
           </>
         )}
       </button>
 
-      <button type="button" onClick={nextTheme} title={`Trocar tema (${themeInfo[theme].label})`} className={`${buttonClass} px-3.5`}>
+      <button type="button" onClick={nextNebula} title={nebulaLabel} className={`${buttonClass} px-3.5`}>
         <Palette aria-hidden="true" className="h-[18px] w-[18px]" />
         <span
           aria-hidden="true"
           className="h-2.5 w-2.5 rounded-full"
-          style={{ background: themeInfo[theme].color, boxShadow: `0 0 10px ${themeInfo[theme].color}` }}
+          style={{ background: swatch[nebula], boxShadow: `0 0 10px ${swatch[nebula]}` }}
         />
-        <span className="sr-only">Trocar tema do céu. Atual: {themeInfo[theme].label}</span>
+        <span className="sr-only">{nebulaLabel}</span>
       </button>
     </div>
   );

@@ -1,6 +1,7 @@
 "use client";
 
 import { Sparkles } from "lucide-react";
+import { useI18n } from "@/i18n/I18nProvider";
 import { useQuote } from "./QuoteProvider";
 
 type QuoteButtonProps = {
@@ -16,12 +17,8 @@ const sizes = {
   lg: "gap-2.5 px-7 py-3.5 text-base",
 };
 
-export default function QuoteButton({
-  label = "Solicitar Orçamento",
-  size = "lg",
-  variant = "neon",
-  className = "",
-}: QuoteButtonProps) {
+export default function QuoteButton({ label, size = "lg", variant = "neon", className = "" }: QuoteButtonProps) {
+  const { t } = useI18n();
   const { openQuote } = useQuote();
 
   return (
@@ -34,7 +31,7 @@ export default function QuoteButton({
       } ${sizes[size]} ${className}`}
     >
       <Sparkles aria-hidden="true" className={size === "lg" ? "h-[18px] w-[18px]" : "h-4 w-4"} />
-      {label}
+      {label ?? t.freela.cta}
     </button>
   );
 }
