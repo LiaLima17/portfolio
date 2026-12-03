@@ -333,3 +333,25 @@ html[data-observatory] [data-observatory-hide] {
     transform: rotateY(180deg);
   }
 }
+
+/* Easter egg da nave (UfoFlyby) */
+@keyframes ufo-arrive {
+  from { transform: translate(-60vw, -40px) scale(0.5) rotate(-12deg); opacity: 0; }
+  to   { transform: translate(0, 0) scale(1) rotate(0deg); opacity: 1; }
+}
+@keyframes ufo-float {
+  0%, 100% { transform: translateY(0) rotate(-2deg); }
+  50%      { transform: translateY(-8px) rotate(2deg); }
+}
+@keyframes ufo-leave {
+  from { transform: translate(0, 0) scale(1); opacity: 1; }
+  to   { transform: translate(40px, -60vh) scale(0.3); opacity: 0; }
+}
+@keyframes ufo-bubble-pop {
+  from { transform: scale(0.6); opacity: 0; }
+  to   { transform: scale(1); opacity: 1; }
+}
+.ufo-in    { animation: ufo-arrive 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards; }
+.ufo-hover { animation: ufo-float 1.4s ease-in-out infinite; }
+.ufo-out   { animation: ufo-leave 0.9s ease-in forwards; }
+.ufo-bubble { transform-origin: top right; animation: ufo-bubble-pop 0.3s ease-out; }

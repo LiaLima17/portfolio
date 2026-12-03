@@ -1,3 +1,4 @@
+import UfoFlyby from "@/components/UfoFlyby";
 import type { Metadata, Viewport } from "next";
 import { Space_Grotesk } from "next/font/google";
 import { notFound } from "next/navigation";
@@ -104,6 +105,7 @@ export default async function LangLayout({ children, params }: Props) {
             </div>
             <Stella />
             <CommandPalette />
+            <UfoFlyby />
           </QuoteProvider>
         </I18nProvider>
       </body>

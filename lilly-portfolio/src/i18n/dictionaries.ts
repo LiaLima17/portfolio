@@ -43,6 +43,10 @@ const pt = {
     skip: "Pular",
   },
 
+  ufo: {
+    hello: "Olá, terráqueo! 👋",
+  },
+
   hero: {
     kicker: "// portfólio · 2026",
     available: "Disponível para vagas júnior · presencial, híbrido ou remoto",
@@ -340,6 +344,10 @@ const en: Dictionary = {
 
   intro: {
     skip: "Skip",
+  },
+
+  ufo: {
+    hello: "Hello, earthling! 👋",
   },
 
   hero: {
