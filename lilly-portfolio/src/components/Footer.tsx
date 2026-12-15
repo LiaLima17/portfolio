@@ -52,7 +52,6 @@ export default function Footer() {
 
         <div className="mt-10 flex flex-col gap-2 border-t border-lilac/35 pt-6 text-xs text-violet sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados.</p>
-          <p>Feito com Next.js e Cormorant Garamond.</p>
         </div>
       </div>
     </footer>
