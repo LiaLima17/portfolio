@@ -15,7 +15,7 @@ export default function Header() {
     <header className="fixed inset-x-0 top-0 z-40 border-b border-lilac/30 bg-white/90 shadow-[0_10px_35px_rgba(90,59,140,0.06)] backdrop-blur-md">
       <nav
         aria-label="Navegação principal"
-        className="mx-auto flex max-w-7xl items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8"
+        className="flex w-full items-center justify-between gap-4 px-5 py-3 sm:px-6 lg:px-8"
       >
         <Link href="/" className="shrink-0" aria-label="Lia Lima, voltar ao início">
           <span className="font-serif text-[28px] font-medium leading-none tracking-tight text-plum">
