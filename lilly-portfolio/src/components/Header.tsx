@@ -21,9 +21,6 @@ export default function Header() {
           <span className="font-serif text-[28px] font-medium leading-none tracking-tight text-plum">
             Lia Lima
           </span>
-          <span className="ml-3 hidden font-mono text-[10px] uppercase tracking-[0.22em] text-violet md:inline">
-            Itapeva/SP
-          </span>
         </Link>
 
         <ul className="hidden items-center gap-1 lg:flex">
