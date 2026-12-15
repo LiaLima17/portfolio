@@ -15,8 +15,8 @@ export default function PortraitFrame({
 }) {
   return (
     <figure className={`relative ${className}`}>
-      <div className="rounded-full border border-lilac/60 bg-plum p-2.5 shadow-[0_24px_70px_rgba(14,11,29,0.45)] sm:p-3">
-        <div className="overflow-hidden rounded-full border border-mist/70 bg-ink">
+      <div className="rounded-full border border-lilac/60 bg-white p-2.5 shadow-[0_24px_70px_rgba(90,59,140,0.18)] sm:p-3">
+        <div className="overflow-hidden rounded-full border border-mist bg-cloud">
           {/* eslint-disable-next-line @next/next/no-img-element */}
           <img
             src={src}

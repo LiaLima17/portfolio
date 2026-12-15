@@ -21,7 +21,7 @@ export default function DevPage() {
 
       <ul className="mt-8 flex flex-wrap gap-2" aria-label="Tecnologias">
         {stack.map((item) => (
-          <li key={item} className="rounded-full border border-lilac/30 bg-plum px-3.5 py-1.5 text-sm text-mist/90">
+          <li key={item} className="rounded-full border border-lilac/40 bg-cloud px-3.5 py-1.5 text-sm text-slate">
             {item}
           </li>
         ))}
@@ -31,7 +31,7 @@ export default function DevPage() {
         <DevExplorer />
       </div>
 
-      <p className="mt-10 max-w-3xl text-sm leading-relaxed text-mist/70">
+      <p className="mt-10 max-w-3xl text-sm leading-relaxed text-slate/80">
         Prévia é o site que eu monto para apresentar a ideia a um negócio, antes de qualquer
         contrato. Não apresento prévia como cliente fechado: quando o projeto vira cliente e vai
         ao ar, o status do card muda junto.

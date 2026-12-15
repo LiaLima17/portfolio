@@ -24,7 +24,7 @@ export default function ServicosPage() {
           <a
             key={group.id}
             href={`#${group.id}`}
-            className="rounded-full border border-lilac/30 bg-plum px-4 py-2 text-sm text-mist/90 transition hover:border-mist hover:bg-violet hover:text-white"
+            className="rounded-full border border-lilac/40 bg-white px-4 py-2 text-sm text-slate transition hover:border-violet hover:bg-cloud hover:text-violet"
           >
             {group.title}
           </a>
@@ -32,21 +32,21 @@ export default function ServicosPage() {
       </nav>
 
       {priceGroups.map((group, groupIndex) => (
-        <section key={group.id} id={group.id} className={`mt-16 scroll-mt-32 rounded-3xl border border-lilac/20 p-6 sm:p-10 ${groupIndex % 2 ? "bg-violet" : "bg-plum"}`}>
+        <section key={group.id} id={group.id} className={`mt-16 scroll-mt-32 rounded-3xl border border-lilac/35 p-6 sm:p-10 ${groupIndex % 2 ? "bg-cloud" : "bg-white shadow-[0_18px_50px_rgba(90,59,140,0.07)]"}`}>
           <div className="flex flex-wrap items-baseline gap-x-6 gap-y-2">
-            <h2 className="font-serif text-5xl font-medium leading-none tracking-tight text-mist">{group.title}</h2>
-            <p className="max-w-xl text-sm leading-relaxed text-mist/70">{group.intro}</p>
+            <h2 className="font-serif text-5xl font-medium leading-none tracking-tight text-plum">{group.title}</h2>
+            <p className="max-w-xl text-sm leading-relaxed text-slate/80">{group.intro}</p>
           </div>
-          <ul className="mt-7 divide-y divide-lilac/20 border-y border-lilac/20">
+          <ul className="mt-7 divide-y divide-lilac/35 border-y border-lilac/35">
             {group.items.map((item) => (
               <li key={item.name} className="flex flex-wrap items-baseline gap-x-6 gap-y-1 py-4 sm:px-2">
                 <span className="min-w-0 flex-1">
-                  <span className="block font-serif text-2xl font-medium leading-tight text-mist">{item.name}</span>
+                  <span className="block font-serif text-2xl font-medium leading-tight text-plum">{item.name}</span>
                   {item.note && (
-                    <span className="mt-1 block text-sm leading-relaxed text-mist/70">{item.note}</span>
+                    <span className="mt-1 block text-sm leading-relaxed text-slate/80">{item.note}</span>
                   )}
                 </span>
-                <span className="shrink-0 rounded-full bg-mist px-3.5 py-1.5 font-mono text-[14px] font-semibold tracking-tight text-ink">
+                <span className="shrink-0 rounded-full bg-mist/70 px-3.5 py-1.5 font-mono text-[14px] font-semibold tracking-tight text-plum">
                   {item.price}
                 </span>
               </li>
@@ -55,7 +55,7 @@ export default function ServicosPage() {
         </section>
       ))}
 
-      <section className="mt-16 grid gap-10 rounded-3xl border border-lilac/20 bg-mist p-7 text-ink sm:p-10 lg:grid-cols-12">
+      <section className="mt-16 grid gap-10 rounded-3xl border border-lilac/35 bg-cloud p-7 text-plum sm:p-10 lg:grid-cols-12">
         <div className="lg:col-span-7">
           <h2 className="font-serif text-5xl font-medium tracking-tight text-ink">Como funciona</h2>
           <ul className="mt-5 space-y-2.5 leading-relaxed text-slate">
@@ -80,7 +80,7 @@ export default function ServicosPage() {
             href={site.instagram.url}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex items-center gap-2 rounded-full bg-ink px-6 py-3 text-sm font-semibold text-mist transition hover:bg-violet hover:text-white"
+            className="inline-flex items-center gap-2 rounded-full bg-violet px-6 py-3 text-sm font-semibold text-white transition hover:bg-plum"
           >
             <Instagram aria-hidden="true" className="h-4 w-4" />
             Pedir orçamento no Instagram

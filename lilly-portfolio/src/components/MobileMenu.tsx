@@ -27,7 +27,7 @@ export default function MobileMenu() {
         aria-label={open ? "Fechar menu" : "Abrir menu"}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="flex h-10 w-10 items-center justify-center rounded-full border border-lilac/35 text-mist transition hover:bg-plum"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-lilac/35 text-plum transition hover:bg-cloud"
       >
         {open ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
       </button>
@@ -35,7 +35,7 @@ export default function MobileMenu() {
       {open && (
         <ul
           id="mobile-menu"
-          className="absolute right-0 top-full mt-3 w-72 animate-modal-in rounded-3xl border border-lilac/25 bg-plum p-2 shadow-2xl shadow-black/50"
+          className="absolute right-0 top-full mt-3 w-72 animate-modal-in rounded-3xl border border-lilac/35 bg-white p-2 shadow-2xl shadow-violet/15"
         >
           {navLinks.map((link) => {
             const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
@@ -46,7 +46,7 @@ export default function MobileMenu() {
                   onClick={() => setOpen(false)}
                   aria-current={active ? "page" : undefined}
                   className={`block rounded-2xl px-4 py-3 font-serif text-2xl leading-none transition ${
-                    active ? "bg-mist text-ink" : "text-mist hover:bg-violet/60 hover:text-white"
+                    active ? "bg-violet text-white" : "text-plum hover:bg-cloud hover:text-violet"
                   }`}
                 >
                   {link.label}
@@ -54,12 +54,12 @@ export default function MobileMenu() {
               </li>
             );
           })}
-          <li className="mt-1 border-t border-lilac/20 pt-1">
+          <li className="mt-1 border-t border-lilac/35 pt-1">
             <a
               href={site.instagram.url}
               target="_blank"
               rel="noopener noreferrer"
-              className="flex items-center gap-2 rounded-2xl px-4 py-3 text-[15px] font-semibold text-mist transition hover:bg-violet/60 hover:text-white"
+              className="flex items-center gap-2 rounded-2xl px-4 py-3 text-[15px] font-semibold text-plum transition hover:bg-cloud hover:text-violet"
             >
               <Instagram aria-hidden="true" className="h-4 w-4" />
               Orçamento no Instagram

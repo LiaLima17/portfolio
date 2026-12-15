@@ -10,7 +10,9 @@ const config: Config = {
         mono: ["var(--font-jetbrains-mono)", "ui-monospace", "monospace"],
       },
       colors: {
-        ink: "#0E0B1D",
+        ink: "#1B1230",
+        paper: "#FCFBFF",
+        cloud: "#F3EFFB",
         plum: "#2A1E4D",
         violet: "#5A3B8C",
         lilac: "#8B7CC7",

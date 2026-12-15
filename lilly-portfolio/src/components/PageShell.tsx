@@ -5,7 +5,7 @@ import { site } from "@/lib/site";
 /** Casca editorial das páginas internas: bloco sólido, respiro e título Cormorant. */
 export function PageShell({ children }: { children: React.ReactNode }) {
   return (
-    <main className="bg-ink px-5 pb-24 pt-32 sm:px-8 sm:pt-40 lg:px-12">
+    <main className="bg-paper px-5 pb-24 pt-32 sm:px-8 sm:pt-40 lg:px-12">
       <div className="relative mx-auto max-w-6xl">{children}</div>
     </main>
   );
@@ -22,11 +22,11 @@ export function PageTitle({
 }) {
   return (
       <header className="max-w-4xl">
-        <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-lilac">{kicker}</p>
-        <h1 className="mt-5 font-serif text-[clamp(3.4rem,9vw,6.8rem)] font-medium leading-[0.92] tracking-[-0.025em] text-mist">
+        <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-violet">{kicker}</p>
+        <h1 className="mt-5 font-serif text-[clamp(3.4rem,9vw,6.8rem)] font-medium leading-[0.92] tracking-[-0.025em] text-plum">
           {title}
         </h1>
-        <p className="mt-7 max-w-3xl text-lg leading-relaxed text-mist/85 sm:text-xl">{intro}</p>
+        <p className="mt-7 max-w-3xl text-lg leading-relaxed text-slate sm:text-xl">{intro}</p>
       </header>
   );
 }

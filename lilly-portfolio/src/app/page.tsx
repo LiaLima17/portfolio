@@ -27,28 +27,28 @@ const facts = [
 
 export default function Home() {
   return (
-    <main className="bg-ink text-mist">
+    <main className="bg-paper text-plum">
       {/* Home tipográfica e editorial: sem foto, sem personagem. */}
       <section className="px-5 pb-24 pt-36 sm:px-8 sm:pt-44 lg:px-12">
         <div className="mx-auto max-w-6xl">
-          <p className="animate-rise-in font-mono text-[11px] uppercase tracking-[0.34em] text-lilac">
+          <p className="animate-rise-in font-mono text-[11px] uppercase tracking-[0.34em] text-violet">
             Itapeva/SP · dev · design · social media
           </p>
           <h1
-            className="mt-8 animate-rise-in font-serif text-[clamp(5.5rem,16vw,13rem)] font-medium leading-[0.82] tracking-[-0.04em] text-white"
+            className="mt-8 animate-rise-in font-serif text-[clamp(5.5rem,16vw,13rem)] font-medium leading-[0.82] tracking-[-0.04em] text-plum"
             style={{ animationDelay: "80ms" }}
           >
             Lia Lima
           </h1>
           <p
-            className="mt-10 max-w-3xl animate-rise-in font-serif text-[clamp(2rem,5vw,3.6rem)] font-medium leading-[1.05] tracking-tight text-mist"
+            className="mt-10 max-w-3xl animate-rise-in font-serif text-[clamp(2rem,5vw,3.6rem)] font-medium leading-[1.05] tracking-tight text-plum"
             style={{ animationDelay: "160ms" }}
           >
             Dev full-stack, designer e social media. Crio sites, marcas e conteúdo com
             identidade, sem cara de template.
           </p>
           <p
-            className="mt-7 max-w-2xl animate-rise-in text-lg leading-relaxed text-mist/80"
+            className="mt-7 max-w-2xl animate-rise-in text-lg leading-relaxed text-slate"
             style={{ animationDelay: "230ms" }}
           >
             Tenho 22 anos e trabalho entre código, design e comunidade. Aqui cada assunto tem
@@ -79,8 +79,8 @@ export default function Home() {
           <dl className="mt-20 grid grid-cols-2 border-y border-lilac/25 lg:grid-cols-4">
             {facts.map((fact) => (
               <div key={fact.label} className="border-lilac/25 px-2 py-8 lg:border-l lg:px-8 lg:first:border-l-0 lg:first:pl-0">
-                <dd className="font-serif text-5xl font-medium leading-none text-white">{fact.value}</dd>
-                <dt className="mt-2 text-xs uppercase tracking-[0.18em] text-lilac">{fact.label}</dt>
+                <dd className="font-serif text-5xl font-medium leading-none text-violet">{fact.value}</dd>
+                <dt className="mt-2 text-xs uppercase tracking-[0.18em] text-violet">{fact.label}</dt>
               </div>
             ))}
           </dl>
@@ -88,7 +88,7 @@ export default function Home() {
       </section>
 
       {/* Índice editorial claro das páginas. */}
-      <section className="bg-mist px-5 py-24 text-ink sm:px-8 sm:py-32 lg:px-12">
+      <section className="border-t border-lilac/30 bg-cloud px-5 py-24 text-ink sm:px-8 sm:py-32 lg:px-12">
         <Reveal className="mx-auto max-w-6xl">
           <p className="font-mono text-[11px] uppercase tracking-[0.32em] text-violet">Explorar</p>
           <h2 className="mt-5 max-w-3xl font-serif text-[clamp(3rem,8vw,6rem)] font-medium leading-[0.92] tracking-[-0.03em]">
@@ -100,7 +100,7 @@ export default function Home() {
                 <li key={item.href}>
                   <Link
                     href={item.href}
-                    className="group flex items-baseline gap-5 py-6 transition hover:bg-white/45 sm:gap-9 sm:px-4"
+                    className="group flex items-baseline gap-5 py-6 transition hover:bg-white/80 sm:gap-9 sm:px-4"
                   >
                     <span className="font-mono text-[11px] tracking-[0.2em] text-violet">
                       {String(index + 1).padStart(2, "0")}

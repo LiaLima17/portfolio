@@ -3,25 +3,25 @@ import Link from "next/link";
 import { navLinks, site } from "@/lib/site";
 
 const linkClass =
-  "group inline-flex items-center gap-3 rounded-full border border-lilac/30 px-4 py-2.5 text-sm text-mist transition duration-300 hover:border-mist hover:bg-violet hover:text-white";
+  "group inline-flex items-center gap-3 rounded-full border border-lilac/30 px-4 py-2.5 text-sm text-plum transition duration-300 hover:border-violet hover:bg-violet hover:text-white";
 
 export default function Footer() {
   return (
-    <footer className="relative overflow-hidden bg-plum px-4 pb-10 pt-16 sm:px-6 lg:px-8">
+    <footer className="relative overflow-hidden border-t border-lilac/30 bg-cloud px-4 pb-10 pt-16 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-6xl">
-        <p className="font-serif text-[clamp(4rem,13vw,10rem)] font-medium leading-[0.82] tracking-[-0.04em] text-mist">
+        <p className="font-serif text-[clamp(4rem,13vw,10rem)] font-medium leading-[0.82] tracking-[-0.04em] text-plum">
           Lia Lima
         </p>
 
-        <div className="mt-12 flex flex-col gap-10 border-t border-lilac/20 pt-10 md:flex-row md:items-start md:justify-between">
+        <div className="mt-12 flex flex-col gap-10 border-t border-lilac/35 pt-10 md:flex-row md:items-start md:justify-between">
           <div>
-            <p className="max-w-xs leading-relaxed text-mist/80">
+            <p className="max-w-xs leading-relaxed text-slate">
               {site.role}. De Itapeva/SP para onde a ideia chamar.
             </p>
-            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-mist/75">
+            <ul className="mt-5 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <Link href={link.href} className="transition hover:text-white">
+                  <Link href={link.href} className="transition hover:text-violet">
                     {link.label}
                   </Link>
                 </li>
@@ -50,7 +50,7 @@ export default function Footer() {
           </ul>
         </div>
 
-        <div className="mt-10 flex flex-col gap-2 border-t border-lilac/20 pt-6 text-xs text-lilac sm:flex-row sm:justify-between">
+        <div className="mt-10 flex flex-col gap-2 border-t border-lilac/35 pt-6 text-xs text-violet sm:flex-row sm:justify-between">
           <p>© {new Date().getFullYear()} {site.name}. Todos os direitos reservados.</p>
           <p>Feito com Next.js e Cormorant Garamond.</p>
         </div>

@@ -43,14 +43,14 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#0E0B1D",
+  themeColor: "#FCFBFF",
   colorScheme: "dark",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
     <html lang="pt-BR" className={`${cormorant.variable} ${inter.variable} ${jetBrainsMono.variable}`}>
-      <body className="bg-ink font-sans text-mist antialiased">
+      <body className="bg-paper font-sans text-plum antialiased">
         <div className="relative flex min-h-screen flex-col">
           <Header />
           <div className="flex-1">{children}</div>

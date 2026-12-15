@@ -18,15 +18,15 @@ export default function DesignPage() {
       />
 
       <section className="mt-14">
-        <h2 className="font-serif text-4xl font-medium tracking-tight text-mist">Trabalhos e categorias</h2>
+        <h2 className="font-serif text-4xl font-medium tracking-tight text-plum">Trabalhos e categorias</h2>
         <ul className="mt-8 grid gap-4 pb-8 sm:grid-cols-2 lg:grid-cols-3">
           {designCategories.map((category, index) => (
-            <li key={category.title} className={`rounded-3xl border border-lilac/20 p-7 ${index % 3 === 1 ? "bg-violet" : "bg-plum"}`}>
-              <h3 className="font-serif text-3xl font-medium tracking-tight text-mist">{category.title}</h3>
-              <p className="mt-3 text-sm leading-relaxed text-mist/85">{category.text}</p>
+            <li key={category.title} className={`rounded-3xl border border-lilac/35 p-7 ${index % 3 === 1 ? "bg-cloud" : "bg-white shadow-[0_18px_50px_rgba(90,59,140,0.07)]"}`}>
+              <h3 className="font-serif text-3xl font-medium tracking-tight text-plum">{category.title}</h3>
+              <p className="mt-3 text-sm leading-relaxed text-slate">{category.text}</p>
               <ul className="mt-4 flex flex-wrap gap-1.5">
                 {category.items.map((item) => (
-                  <li key={item} className="rounded-full border border-lilac/20 px-2.5 py-1 text-xs text-mist/70">
+                  <li key={item} className="rounded-full border border-lilac/35 px-2.5 py-1 text-xs text-slate/80">
                     {item}
                   </li>
                 ))}
@@ -37,8 +37,8 @@ export default function DesignPage() {
       </section>
 
       <section className="mt-20">
-        <h2 className="font-serif text-4xl font-medium tracking-tight text-mist">Amostra do repertório</h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-mist/85">
+        <h2 className="font-serif text-4xl font-medium tracking-tight text-plum">Amostra do repertório</h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-slate">
           Peças reais do meu acervo. O que é conceito ou prévia está rotulado como conceito ou
           prévia, sem fingir cliente.
         </p>
@@ -46,7 +46,7 @@ export default function DesignPage() {
           {designGallery.map((piece) => (
             <li key={piece.src}>
               <figure>
-                <div className="overflow-hidden rounded-3xl border border-lilac/30 bg-plum p-1.5"><div className="overflow-hidden rounded-[1.35rem]">
+                <div className="overflow-hidden rounded-3xl border border-lilac/40 bg-white p-1.5 shadow-[0_18px_45px_rgba(90,59,140,0.10)]"><div className="overflow-hidden rounded-[1.35rem]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
                   <img
                     src={piece.src}
@@ -57,8 +57,8 @@ export default function DesignPage() {
                 </div>
                 </div>
                 <figcaption className="mt-3">
-                  <span className="block font-serif text-2xl font-medium text-mist">{piece.title}</span>
-                  <span className="mt-0.5 block text-xs text-mist/70">{piece.label}</span>
+                  <span className="block font-serif text-2xl font-medium text-plum">{piece.title}</span>
+                  <span className="mt-0.5 block text-xs text-slate/80">{piece.label}</span>
                 </figcaption>
               </figure>
             </li>

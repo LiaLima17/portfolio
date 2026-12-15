@@ -20,18 +20,18 @@ export default function OpengraphImage() {
           alignItems: "center",
           justifyContent: "space-between",
           padding: "0 90px",
-          background: "#0E0B1D",
-          color: "#C9C2E3",
+          background: "#FCFBFF",
+          color: "#2A1E4D",
           fontFamily: "sans-serif",
         }}
       >
         <div style={{ display: "flex", flexDirection: "column" }}>
-          <div style={{ display: "flex", fontSize: 26, letterSpacing: 7, color: "#8B7CC7" }}>PORTFÓLIO 2026</div>
+          <div style={{ display: "flex", fontSize: 26, letterSpacing: 7, color: "#5A3B8C" }}>PORTFÓLIO 2026</div>
           <div style={{ display: "flex", marginTop: 6, fontSize: 190, fontWeight: 500, letterSpacing: -6, fontFamily: "Georgia, serif" }}>
             {site.name}
           </div>
-          <div style={{ display: "flex", fontSize: 40, color: "#C9C2E3" }}>{site.role}</div>
-          <div style={{ display: "flex", marginTop: 20, fontSize: 28, color: "#8B7CC7" }}>{site.pitch}</div>
+          <div style={{ display: "flex", fontSize: 40, color: "#2A1E4D" }}>{site.role}</div>
+          <div style={{ display: "flex", marginTop: 20, fontSize: 28, color: "#5A3B8C" }}>{site.pitch}</div>
         </div>
 
         <div
@@ -40,9 +40,9 @@ export default function OpengraphImage() {
             width: 300,
             height: 300,
             borderRadius: "50%",
-            background: "#2A1E4D",
+            background: "#F3EFFB",
             border: "3px solid #8B7CC7",
-            boxShadow: "18px 18px 0 #5A3B8C",
+            boxShadow: "18px 18px 0 #C9C2E3",
           }}
         />
       </div>

@@ -3,7 +3,9 @@
 @tailwind utilities;
 
 :root {
-  --ink: #0e0b1d;
+  --ink: #1b1230;
+  --paper: #fcfbff;
+  --cloud: #f3effb;
   --plum: #2a1e4d;
   --violet: #5a3b8c;
   --lilac: #8b7cc7;
@@ -13,8 +15,8 @@
 
 @layer base {
   html {
-    background: var(--ink);
-    color-scheme: dark;
+    background: var(--paper);
+    color-scheme: light;
     scroll-behavior: smooth;
     scroll-padding-top: 7rem;
   }
@@ -39,16 +41,16 @@
 
 @layer components {
   .editorial-panel {
-    @apply border border-lilac/20 bg-plum;
+    @apply border border-lilac/35 bg-white shadow-[0_18px_50px_rgba(90,59,140,0.08)];
   }
 
 
   .btn-primary {
-    @apply inline-flex items-center justify-center gap-2 rounded-full bg-mist px-6 py-3 text-sm font-semibold text-ink transition duration-300 hover:-translate-y-0.5 hover:bg-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-full bg-violet px-6 py-3 text-sm font-semibold text-white shadow-[0_12px_30px_rgba(90,59,140,0.22)] transition duration-300 hover:-translate-y-0.5 hover:bg-plum;
   }
 
   .btn-ghost {
-    @apply inline-flex items-center justify-center gap-2 rounded-full border border-lilac/35 bg-transparent px-6 py-3 text-sm font-semibold text-mist transition duration-300 hover:border-mist hover:bg-plum hover:text-white;
+    @apply inline-flex items-center justify-center gap-2 rounded-full border border-lilac/60 bg-white/70 px-6 py-3 text-sm font-semibold text-plum transition duration-300 hover:border-violet hover:bg-cloud hover:text-violet;
   }
 
 }
