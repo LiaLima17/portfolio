@@ -233,14 +233,14 @@ export const socialPlans = [
   },
   {
     name: "Gestão essencial",
-    price: "R$ 800",
+    price: "a partir de R$ 2.000",
     unit: "por mês · 8 conteúdos",
     objective: "Constância e identidade reconhecível sem pesar no orçamento.",
     includes: ["8 conteúdos no mês", "Arte e legenda", "Calendário mensal", "Leitura simples de resultado"],
   },
   {
     name: "Gestão completa",
-    price: "R$ 1.200",
+    price: "a partir de R$ 2.800",
     unit: "por mês · 12 conteúdos",
     objective: "Presença completa: conteúdo, comunidade e captação trabalhando juntas.",
     includes: [
@@ -297,8 +297,8 @@ export const priceGroups: PriceGroup[] = [
       { name: "Kit perfil Instagram", price: "R$ 350" },
       { name: "Auditoria de perfil", price: "R$ 250" },
       { name: "Calendário de conteúdo de 30 dias", price: "R$ 600" },
-      { name: "Gestão essencial · 8 conteúdos", price: "R$ 800/mês" },
-      { name: "Gestão completa · 12 conteúdos", price: "R$ 1.200/mês" },
+      { name: "Gestão essencial · 8 conteúdos", price: "a partir de R$ 2.000/mês" },
+      { name: "Gestão completa · 12 conteúdos", price: "a partir de R$ 2.800/mês" },
     ],
   },
   {
