@@ -1,15 +1,14 @@
 "use client";
 
-import { Menu, X } from "lucide-react";
+import { Instagram, Menu, X } from "lucide-react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useEffect, useState } from "react";
-import { useI18n } from "@/i18n/I18nProvider";
-import { sections } from "@/lib/site";
+import { navLinks, site } from "@/lib/site";
 
-/** Menu de navegação para telas pequenas (o menu completo só cabe do tablet grande para cima). */
 export default function MobileMenu() {
-  const { locale, t } = useI18n();
   const [open, setOpen] = useState(false);
+  const pathname = usePathname();
 
   useEffect(() => {
     if (!open) return;
@@ -20,20 +19,15 @@ export default function MobileMenu() {
     return () => window.removeEventListener("keydown", onKey);
   }, [open]);
 
-  const links = [
-    ...sections.map((section) => ({ href: `/${locale}#${section.id}`, label: t.nav[section.navKey] })),
-    { href: `/${locale}/freela`, label: t.nav.freela },
-  ];
-
   return (
     <div className="relative lg:hidden">
       <button
         type="button"
         onClick={() => setOpen((current) => !current)}
-        aria-label={open ? t.a11y.closeMenu : t.a11y.openMenu}
+        aria-label={open ? "Fechar menu" : "Abrir menu"}
         aria-expanded={open}
         aria-controls="mobile-menu"
-        className="btn-ghost flex h-10 w-10 items-center justify-center rounded-full"
+        className="flex h-10 w-10 items-center justify-center rounded-full border border-lilac/35 text-mist transition hover:bg-plum"
       >
         {open ? <X aria-hidden="true" className="h-5 w-5" /> : <Menu aria-hidden="true" className="h-5 w-5" />}
       </button>
@@ -41,19 +35,36 @@ export default function MobileMenu() {
       {open && (
         <ul
           id="mobile-menu"
-          className="absolute right-0 top-full mt-4 w-56 animate-modal-in rounded-2xl border border-line/10 bg-surface/95 p-2 shadow-2xl shadow-purple-950/20 backdrop-blur-md"
+          className="absolute right-0 top-full mt-3 w-72 animate-modal-in rounded-3xl border border-lilac/25 bg-plum p-2 shadow-2xl shadow-black/50"
         >
-          {links.map((link) => (
-            <li key={link.href}>
-              <Link
-                href={link.href}
-                onClick={() => setOpen(false)}
-                className="block rounded-xl px-4 py-3 text-[15px] text-muted transition hover:bg-line/[0.07] hover:text-fg"
-              >
-                {link.label}
-              </Link>
-            </li>
-          ))}
+          {navLinks.map((link) => {
+            const active = link.href === "/" ? pathname === "/" : pathname.startsWith(link.href);
+            return (
+              <li key={link.href}>
+                <Link
+                  href={link.href}
+                  onClick={() => setOpen(false)}
+                  aria-current={active ? "page" : undefined}
+                  className={`block rounded-2xl px-4 py-3 font-serif text-2xl leading-none transition ${
+                    active ? "bg-mist text-ink" : "text-mist hover:bg-violet/60 hover:text-white"
+                  }`}
+                >
+                  {link.label}
+                </Link>
+              </li>
+            );
+          })}
+          <li className="mt-1 border-t border-lilac/20 pt-1">
+            <a
+              href={site.instagram.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="flex items-center gap-2 rounded-2xl px-4 py-3 text-[15px] font-semibold text-mist transition hover:bg-violet/60 hover:text-white"
+            >
+              <Instagram aria-hidden="true" className="h-4 w-4" />
+              Orçamento no Instagram
+            </a>
+          </li>
         </ul>
       )}
     </div>
