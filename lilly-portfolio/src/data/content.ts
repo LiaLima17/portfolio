@@ -215,6 +215,23 @@ export const designGalleryGroups = [
     ],
   },
   {
+    title: "Media kit completo",
+    note: "Media kit inteiro, página por página: capa, apresentação, trabalho, métricas, formatos, audiência, resultados e contato.",
+    wide: true,
+    items: [
+      { src: "/design/mediakit-music-life-1.jpg", title: "Media kit completo · Capa", label: "Capa do media kit completo, identidade roxa e tipografia forte." },
+      { src: "/design/mediakit-music-life-2.jpg", title: "Media kit completo · Sobre mim", label: "Página de apresentação pessoal do media kit." },
+      { src: "/design/mediakit-music-life-3.jpg", title: "Media kit completo · Sobre o trabalho", label: "Página sobre o trabalho e a atuação da criadora." },
+      { src: "/design/mediakit-music-life-4.jpg", title: "Media kit completo · Artes", label: "Página com as artes e a identidade visual da criadora." },
+      { src: "/design/mediakit-music-life-5.jpg", title: "Media kit completo · Métricas", label: "Página de métricas e alcance do media kit." },
+      { src: "/design/mediakit-music-life-6.jpg", title: "Media kit completo · Formatos", label: "Página com os formatos de conteúdo e publicidade." },
+      { src: "/design/mediakit-music-life-7.jpg", title: "Media kit completo · Audiência", label: "Página de audiência, interesses e público." },
+      { src: "/design/mediakit-music-life-8.jpg", title: "Media kit completo · Audiência no mapa", label: "Página de audiência por região do media kit." },
+      { src: "/design/mediakit-music-life-9.jpg", title: "Media kit completo · Resultados", label: "Página de resultados e crescimento do perfil." },
+      { src: "/design/mediakit-music-life-10.jpg", title: "Media kit completo · Contato", label: "Página final de contato do media kit." },
+    ],
+  },
+  {
     title: "Artes de e-sports",
     note: "Anúncio de line, post de campeonato e identidade nova para org de Mobile Legends.",
     wide: false,

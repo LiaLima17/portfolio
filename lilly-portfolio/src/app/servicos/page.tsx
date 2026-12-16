@@ -19,6 +19,17 @@ export default function ServicosPage() {
         intro="Dev, design, social media, games e criadores em um lugar só. Achou o que precisa? Me chama no Instagram, conta a ideia e a gente fecha escopo, prazo e valor final em conversa."
       />
 
+      <section className="mt-10 rounded-3xl bg-violet p-7 text-white sm:p-10">
+        <p className="font-mono text-[11px] uppercase tracking-[0.24em] text-white/80">Promoção</p>
+        <h2 className="mt-3 font-serif text-4xl font-medium leading-tight tracking-tight sm:text-5xl">
+          Levando 3 serviços, 20% de desconto no total.
+        </h2>
+        <p className="mt-3 max-w-2xl leading-relaxed text-white/85">
+          Vale combinando dev, design, social media, games e criadores. Monta teu combo e me chama
+          no Instagram que eu fecho o valor com o desconto aplicado.
+        </p>
+      </section>
+
       <nav aria-label="Categorias de serviço" className="mt-10 flex flex-wrap gap-2">
         {priceGroups.map((group) => (
           <a
