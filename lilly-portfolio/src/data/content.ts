@@ -95,6 +95,8 @@ export const devProjects: DevProject[] = [
     description:
       "Prévia de site para loja de materiais de construção em Itapeva/SP, com unidades, catálogo e chamada para o WhatsApp.",
     tags: ["Next.js", "JavaScript", "Vitrine"],
+    link: "https://jm-materiais-itapeva.vercel.app",
+    linkLabel: "Ver prévia",
   },
   {
     name: "Clínica Áurea",
@@ -104,6 +106,8 @@ export const devProjects: DevProject[] = [
     description:
       "Prévia de site para clínica odontológica em Itapeva/SP, com serviços, equipe e agendamento pelo WhatsApp.",
     tags: ["Next.js", "JavaScript", "Institucional"],
+    link: "https://clinica-aurea-itapeva.vercel.app",
+    linkLabel: "Ver prévia",
   },
   {
     name: "Space Shop Itapeva",
@@ -113,6 +117,8 @@ export const devProjects: DevProject[] = [
     description:
       "Prévia de vitrine para loja geral em Itapeva/SP, com produtos em destaque e pedido pelo WhatsApp.",
     tags: ["Next.js", "JavaScript", "Vitrine"],
+    link: "https://space-shop-itapeva.vercel.app",
+    linkLabel: "Ver prévia",
   },
   {
     name: "Beautique Estética & Hair",
@@ -122,6 +128,8 @@ export const devProjects: DevProject[] = [
     description:
       "Prévia de site para salão de estética em Itapeva/SP, com serviços, dia da noiva e contato direto.",
     tags: ["Next.js", "JavaScript", "Institucional"],
+    link: "https://beautique-estetica-hair.vercel.app",
+    linkLabel: "Ver prévia",
   },
   {
     name: "Cerejeira Odontologia Humanizada",
@@ -131,6 +139,8 @@ export const devProjects: DevProject[] = [
     description:
       "Prévia em rosa cerejeira, bege e filetes dourados para clínica odontológica humanizada.",
     tags: ["Next.js", "JavaScript", "Institucional"],
+    link: "https://cerejeira-odontologia.vercel.app",
+    linkLabel: "Ver prévia",
   },
   {
     name: "Ótica Perfil",
