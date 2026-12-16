@@ -65,6 +65,12 @@ export default function DevExplorer() {
         <ul className="mt-10 grid gap-5 pb-10 md:grid-cols-2">
           {visible.map((project, index) => (
             <li key={project.name} className={`flex flex-col rounded-3xl border border-lilac/35 p-7 sm:p-9 ${index % 2 ? "bg-cloud" : "bg-white shadow-[0_18px_50px_rgba(90,59,140,0.07)]"}`}>
+              {project.image && (
+                <div className="mb-6 overflow-hidden rounded-2xl border border-lilac/35">
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img src={project.image} alt={`Prévia do projeto ${project.name}`} loading="lazy" className="aspect-video w-full object-cover" />
+                </div>
+              )}
               <div className="flex items-start justify-between gap-4">
                 <p className="font-mono text-[11px] uppercase tracking-[0.2em] text-slate/80">
                   {project.kind}

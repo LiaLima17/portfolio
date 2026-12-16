@@ -12,6 +12,7 @@ export type DevProject = {
   tags: string[];
   link?: string;
   linkLabel?: string;
+  image?: string;
 };
 
 export const devProjects: DevProject[] = [
@@ -36,6 +37,27 @@ export const devProjects: DevProject[] = [
     tags: ["Next.js", "JavaScript", "Loja", "UI/UX"],
     link: "https://7rex-team.vercel.app",
     linkLabel: "Ver no ar",
+    image: "/dev/7rex-site.jpg",
+  },
+  {
+    name: "Stellaris",
+    kind: "App de astronomia",
+    status: "Projeto próprio",
+    category: "casa",
+    description:
+      "App sobre astronomia com o universo como tema: céu, planetas e exploração em uma experiência visual própria.",
+    tags: ["App", "Astronomia", "UI/UX"],
+    image: "/dev/stellaris.jpg",
+  },
+  {
+    name: "VoxAstra",
+    kind: "App de chat",
+    status: "Projeto próprio",
+    category: "casa",
+    description:
+      "Vozes entre as estrelas: chat de quem observa, pesquisa e ama o céu, com login e identidade cósmica própria.",
+    tags: ["App", "Chat", "UI/UX"],
+    image: "/dev/voxastra.jpg",
   },
   {
     name: "TattooFlow",
@@ -176,36 +198,58 @@ export const designCategories = [
   },
 ] as const;
 
-export const designGallery = [
+export const designGalleryGroups = [
   {
-    src: "/social/vespera/01-manifesto.jpg",
-    title: "Manifesto Véspera",
-    label: "Projeto conceito · post",
+    title: "Media kits",
+    note: "Media kits que eu fiz para orgs e pro player: capa, audiência e estrutura do documento comercial.",
+    wide: true,
+    items: [
+      { src: "/design/mediakit-g4x-capa.jpg", title: "Media kit GigaFox Gaming", label: "Capa do media kit da GigaFox Gaming, org de e-sports." },
+      { src: "/design/mediakit-g4x-audiencia.jpg", title: "Audiência e alcance", label: "Página de audiência e alcance do media kit da G4X." },
+      { src: "/design/mediakit-hizem-capa.jpg", title: "Media kit HizeM E-sports", label: "Capa do media kit 2026 da HizeM E-sports." },
+      { src: "/design/mediakit-angelis-capa.jpg", title: "Media kit Angelis", label: "Capa do media kit da Angelis, pro player e criadora." },
+      { src: "/design/mediakit-angelis-conteudo.jpg", title: "Conteúdo do media kit", label: "Página de conteúdo e estrutura do media kit da Angelis." },
+    ],
   },
   {
-    src: "/social/vespera/03-matchday.jpg",
-    title: "Matchday Véspera",
-    label: "Projeto conceito · cobertura",
+    title: "Artes de e-sports",
+    note: "Anúncio de line, post de campeonato e identidade nova para org de Mobile Legends.",
+    wide: false,
+    items: [
+      { src: "/design/omega-lineup.jpg", title: "Lineup Omega Esports", label: "Arte de anúncio da line de Mobile Legends da Omega." },
+      { src: "/design/omega-post.jpg", title: "Estamos na ADT South", label: "Post da Omega anunciando presença na ADT South." },
+      { src: "/design/omega-identidade.jpg", title: "Nova identidade Omega", label: "Arte da nova identidade 2026 da Omega Esports." },
+    ],
   },
   {
-    src: "/design/estampa-leao.jpg",
-    title: "Estampa de leão",
-    label: "Estampa de camisa · prévia",
+    title: "Identidade visual e logo",
+    note: "Marca, paleta, tipografia e regras de uso para a pessoa reconhecer em um segundo de rolagem.",
+    wide: false,
+    items: [
+      { src: "/design/identidade-lia-lima.jpg", title: "Identidade visual Lia Lima", label: "Manual da minha identidade visual, com paleta e tipografia." },
+      { src: "/design/ll-lua-cores.jpg", title: "Monograma LL com lua", label: "Monograma LL com lua em variações de cor para cada arte." },
+      { src: "/design/post-nova-identidade.jpg", title: "Post de nova identidade", label: "Post anunciando minha nova identidade visual." },
+    ],
   },
   {
-    src: "/design/capa-reels.jpg",
-    title: "Capa de Reels dark",
-    label: "Capa vertical · arte própria",
+    title: "Posts e artes de feed",
+    note: "Post pensado como sistema, não como arte solta: anúncio, matchday e manifesto na mesma identidade.",
+    wide: false,
+    items: [
+      { src: "/design/post-refiz-site.jpg", title: "Refiz meu site", label: "Post do meu site refeito, com desktop e mobile." },
+      { src: "/social/vespera/01-manifesto.jpg", title: "Manifesto Véspera", label: "Post manifesto da Véspera, org conceito que criei." },
+      { src: "/social/vespera/03-matchday.jpg", title: "Matchday Véspera", label: "Arte de matchday da Véspera, projeto conceito." },
+    ],
   },
   {
-    src: "/design/tabela-design.jpg",
-    title: "Tabela de serviços",
-    label: "Stories · identidade própria",
-  },
-  {
-    src: "/design/estampa-aparecida.jpg",
-    title: "Estampa Nossa Senhora Aparecida",
-    label: "Estampa de camisa · prévia",
+    title: "Estampas e capas",
+    note: "Arte preparada para o uso final: impressão em camisa ou leitura rápida na capa do vídeo.",
+    wide: false,
+    items: [
+      { src: "/design/estampa-leao.jpg", title: "Estampa de leão", label: "Estampa de leão preparada para impressão em camisa." },
+      { src: "/design/estampa-aparecida.jpg", title: "Estampa Nossa Senhora Aparecida", label: "Estampa de Nossa Senhora Aparecida para camisa." },
+      { src: "/design/capa-reels.jpg", title: "Capa de Reels dark", label: "Capa vertical dark para Reels, arte própria." },
+    ],
   },
 ] as const;
 

@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { InstagramCta, PageShell, PageTitle } from "@/components/PageShell";
-import { designCategories, designGallery } from "@/data/content";
+import { designCategories, designGalleryGroups } from "@/data/content";
 
 export const metadata: Metadata = {
   title: "Design",
@@ -36,35 +36,34 @@ export default function DesignPage() {
         </ul>
       </section>
 
-      <section className="mt-20">
-        <h2 className="font-serif text-4xl font-medium tracking-tight text-plum">Amostra do repertório</h2>
-        <p className="mt-3 max-w-2xl leading-relaxed text-slate">
-          Peças reais do meu acervo. O que é conceito ou prévia está rotulado como conceito ou
-          prévia, sem fingir cliente.
-        </p>
-        <ul className="mt-8 grid grid-cols-2 gap-4 lg:grid-cols-3">
-          {designGallery.map((piece) => (
-            <li key={piece.src}>
-              <figure>
-                <div className="overflow-hidden rounded-3xl border border-lilac/40 bg-white p-1.5 shadow-[0_18px_45px_rgba(90,59,140,0.10)]"><div className="overflow-hidden rounded-[1.35rem]">
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img
-                    src={piece.src}
-                    alt={`${piece.title} (${piece.label})`}
-                    loading="lazy"
-                    className="aspect-[4/5] w-full object-cover transition duration-700 hover:scale-[1.025]"
-                  />
-                </div>
-                </div>
-                <figcaption className="mt-3">
-                  <span className="block font-serif text-2xl font-medium text-plum">{piece.title}</span>
-                  <span className="mt-0.5 block text-xs text-slate/80">{piece.label}</span>
-                </figcaption>
-              </figure>
-            </li>
-          ))}
-        </ul>
-      </section>
+      {designGalleryGroups.map((group) => (
+        <section key={group.title} className="mt-20">
+          <h2 className="font-serif text-4xl font-medium tracking-tight text-plum">{group.title}</h2>
+          <p className="mt-3 max-w-2xl leading-relaxed text-slate">{group.note}</p>
+          <ul className={`mt-8 grid gap-4 ${group.wide ? "sm:grid-cols-2" : "grid-cols-2 lg:grid-cols-3"}`}>
+            {group.items.map((piece) => (
+              <li key={piece.src}>
+                <figure>
+                  <div className="overflow-hidden rounded-3xl border border-lilac/40 bg-white p-1.5 shadow-[0_18px_45px_rgba(90,59,140,0.10)]"><div className="overflow-hidden rounded-[1.35rem]">
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      src={piece.src}
+                      alt={`${piece.title} (${piece.label})`}
+                      loading="lazy"
+                      className={`${group.wide ? "aspect-video" : "aspect-[4/5]"} w-full object-cover transition duration-700 hover:scale-[1.025]`}
+                    />
+                  </div>
+                  </div>
+                  <figcaption className="mt-3">
+                    <span className="block font-serif text-2xl font-medium text-plum">{piece.title}</span>
+                    <span className="mt-0.5 block text-xs text-slate/80">{piece.label}</span>
+                  </figcaption>
+                </figure>
+              </li>
+            ))}
+          </ul>
+        </section>
+      ))}
 
       <InstagramCta text="Precisa de arte com identidade de verdade? Me chama no direct e a gente fecha o escopo." />
     </PageShell>
