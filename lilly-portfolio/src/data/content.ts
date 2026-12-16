@@ -26,6 +26,7 @@ export const devProjects: DevProject[] = [
     tags: ["Next.js", "React", "TypeScript", "Tailwind CSS"],
     link: "https://lillyggz.vercel.app",
     linkLabel: "Ver no ar",
+    image: "/dev/portfolio-lia-lima.jpg",
   },
   {
     name: "7Rex",
@@ -121,14 +122,6 @@ export const devProjects: DevProject[] = [
     description:
       "Prévia de site para salão de estética em Itapeva/SP, com serviços, dia da noiva e contato direto.",
     tags: ["Next.js", "JavaScript", "Institucional"],
-  },
-  {
-    name: "Influence Rage",
-    kind: "Projeto de site",
-    status: "Em andamento",
-    category: "previas",
-    description: "Site em roxo e amarelo sobre preto, com identidade forte e presença de marca.",
-    tags: ["Next.js", "JavaScript", "Identidade"],
   },
   {
     name: "Cerejeira Odontologia Humanizada",
