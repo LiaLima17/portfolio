@@ -46,8 +46,8 @@ export const devProjects: DevProject[] = [
     status: "Projeto próprio",
     category: "casa",
     description:
-      "App sobre astronomia com o universo como tema: céu, planetas e exploração em uma experiência visual própria.",
-    tags: ["App", "Astronomia", "UI/UX"],
+      "App de astronomia em Expo e TypeScript: céu 3D ao vivo, mapa de constelações, Foto do Dia da NASA, catálogo de corpos celestes e clima de observação.",
+    tags: ["Expo", "React Native", "TypeScript", "NASA API"],
     image: "/dev/stellaris.jpg",
   },
   {
