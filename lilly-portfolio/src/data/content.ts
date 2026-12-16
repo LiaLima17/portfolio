@@ -242,12 +242,10 @@ export const designGalleryGroups = [
     ],
   },
   {
-    title: "Estampas e capas",
-    note: "Arte preparada para o uso final: impressão em camisa ou leitura rápida na capa do vídeo.",
+    title: "Capas",
+    note: "Capa pensada para leitura rápida: o vídeo é reconhecido antes do clique.",
     wide: false,
     items: [
-      { src: "/design/estampa-leao.jpg", title: "Estampa de leão", label: "Estampa de leão preparada para impressão em camisa." },
-      { src: "/design/estampa-aparecida.jpg", title: "Estampa Nossa Senhora Aparecida", label: "Estampa de Nossa Senhora Aparecida para camisa." },
       { src: "/design/capa-reels.jpg", title: "Capa de Reels dark", label: "Capa vertical dark para Reels, arte própria." },
     ],
   },
